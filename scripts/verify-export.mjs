@@ -18,6 +18,7 @@ const photos = JSON.parse(readFileSync("lib/photography.json", "utf8"));
 assert(pages[0].includes(`All publications · ${papers.length}`), "Export has stale publication count.");
 const urls = pages.flatMap(html => [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(match => match[1]));
 urls.push(`${basePath}/photography/hero-milky-way.jpeg`, `${basePath}/interactive/uvj-sed-lab.html`, `${basePath}/interactive/sandage-sfh.html`);
+urls.push(`${basePath}/maps/world.svg`);
 urls.push(...photos.map(photo => `${basePath}${photo.src}`));
 let checked = 0;
 for (let url of new Set(urls)) {

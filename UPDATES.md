@@ -2,6 +2,13 @@
 
 Record future feature, content, design and maintenance changes here, newest first. Include the date, what changed, validation, and any relevant deployment status.
 
+## 2026-12-03 · Co-author institute map
+
+- Added a [Co-author map](https://pengpeizhu.com/#coauthor-map) alongside the publication filters in all three languages. Visitors can select a marker or search the institute directory to see shared papers and the co-authors affiliated with that institute on each one.
+- Mapped 101 co-authors at 80 institutes in 53 cities across the 20 publications. Each record links to the paper byline. Institutes sharing a city retain separate directory entries.
+- Added build checks for bibliography coverage, co-author membership, affiliation references, city coordinates, paper links and the exported basemap.
+- Verified the English and Chinese exports at the domain root and under a project path. Linked the published DeepDive overview to its revised arXiv byline (2506.22642v2).
+
 ## 2026-12-03 · Mass fundamental plane preprint
 
 - Added the [Ito et al. preprint](https://arxiv.org/abs/2612.02587) at the top of All publications, with Pengpei Zhu listed third and the title available in English, Simplified Chinese and Traditional Chinese.

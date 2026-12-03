@@ -54,6 +54,7 @@ npm run preview
 | `app/interactive-projects.tsx` | Left-hand lab selector and full-page links |
 | `app/lab-preview.tsx` | Limited previews using the original lab scripts in isolated frames |
 | `lib/publications.json` | The 20 records, individual BibTeX citations and SciX order |
+| `lib/coauthors.json` | Paper-by-paper affiliations, institute names and city locations for the [co-author map](https://pengpeizhu.com/#coauthor-map) |
 | `lib/publication-source.json` | SciX query and last verification date |
 | `lib/presentations.ts` | Talk and poster titles, events, dates and preview sizes |
 | `lib/photography.json` | Gallery captions, image dimensions and dates |
@@ -72,6 +73,8 @@ The website is exported as ordinary HTML, CSS and JavaScript using Next.js. It r
 The count and year menu are derived from the data. The newest entry is the [mass fundamental plane preprint](https://arxiv.org/abs/2612.02587), added to the SciX search by its arXiv identifier. The All filter follows the order returned by SciX. Selected retains the existing editorial selection.
 
 After editing publication data, run `npm run bibliography` to regenerate the downloadable BibTeX file. Update the dated SciX match and affected checksum when intentionally changing the verified list. `npm run check` detects duplicate records, mismatched membership, stale bibliography downloads and changed assets.
+
+For each new paper, use the affiliation numbers on the journal or arXiv byline to assign every co-author to all of their listed institutes in `lib/coauthors.json`. Reuse the same author spelling across papers. Each paper carries its own source link, so a change of institution stays tied to the correct publication. The map places institutes at city coordinates and groups nearby markers according to the zoom level.
 
 The downloadable CV is the owner's **three-page PDF supplied on 16 November 2026**, with 19 papers. The supplied document is preserved unchanged, served at the stable `Pengpei-Zhu-CV.pdf` download path.
 

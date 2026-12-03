@@ -18,6 +18,42 @@ for (const paper of papers) {
 }
 const expectedBib = [...papers].sort((a,b) => a.scixOrder-b.scixOrder).map(p => p.bib).join("\n\n") + "\n";
 assert.equal(read("public/publications.bib"), expectedBib, "Run npm run bibliography to synchronize the download.");
+
+const atlas = JSON.parse(read("lib/coauthors.json"));
+assert.deepEqual(new Set(Object.keys(atlas.papers)), new Set(papers.map(p => p.id)), "Co-author map must cover the bibliography.");
+for (const [id, city] of Object.entries(atlas.cities)) {
+  assert(city.name && /^[A-Z]{2}$/.test(city.country), `Invalid city or country: ${id}`);
+  assert(Number.isFinite(city.lat) && Math.abs(city.lat) <= 90 && Number.isFinite(city.lon) && Math.abs(city.lon) <= 180, `Invalid map coordinates: ${id}`);
+}
+for (const [id, institute] of Object.entries(atlas.institutes)) {
+  assert(institute.name && Object.hasOwn(atlas.cities, institute.city), `Missing institute name or city: ${id}`);
+}
+// The same person may have initials in one byline and a full given name in another.
+function bylineKey(name) {
+  const [family, given] = name.normalize("NFD").toLowerCase().replace(/\p{M}/gu, "").replace(/[^\p{L}, ]/gu, "").split(", ");
+  assert(family && given, `Invalid bibliographic author name: ${name}`);
+  return family + ", " + given[0];
+}
+const coauthors = new Set();
+const mappedInstitutes = new Set();
+for (const paper of papers) {
+  const byline = atlas.papers[paper.id];
+  const source = new URL(byline.source);
+  const onArxiv = source.hostname === "arxiv.org" && source.pathname.replace(/v\d+$/, "") === "/abs/" + paper.arxiv;
+  const inJournal = source.hostname === "doi.org" && source.pathname.slice(1).toLowerCase() === paper.doi?.toLowerCase();
+  assert(source.protocol === "https:" && (onArxiv || inJournal), `Wrong byline source: ${paper.id}`);
+  const listed = paper.bib.match(/^\s*author\s*=\s*\{(.+)\},?$/m)[1].split(" and ").filter(name => name !== "Zhu, Pengpei");
+  assert.deepEqual(Object.keys(byline.authors).map(bylineKey).sort(), listed.map(bylineKey).sort(), `Co-author byline mismatch: ${paper.id}`);
+  for (const [author, institutes] of Object.entries(byline.authors)) {
+    coauthors.add(author);
+    assert(institutes.length > 0 && institutes.length === new Set(institutes).size, `Check affiliations for ${author} on ${paper.id}`);
+    for (const id of institutes) {
+      assert(Object.hasOwn(atlas.institutes, id), `Unknown institute ${id} on ${paper.id}`);
+      mappedInstitutes.add(id);
+    }
+  }
+}
+assert.equal(mappedInstitutes.size, Object.keys(atlas.institutes).length, "An institute is missing its paper bylines.");
 for (const photo of JSON.parse(read("lib/photography.json"))) {
   assert(existsSync(new URL(`../public${photo.src}`, import.meta.url)), `Missing photograph: ${photo.src}`);
 }
@@ -27,4 +63,4 @@ for (const [name, expected] of Object.entries(hashes)) {
   const bytes = readFileSync(new URL(`../public/${name}`, import.meta.url));
   assert.equal(createHash("sha256").update(bytes).digest("hex"), expected, `Asset changed: ${name}. Review it and update docs/assets-sha256.json intentionally.`);
 }
-console.log(`Verified website text, ${papers.length} SciX-matched records, bibliography, photographs and ${Object.keys(hashes).length} asset hashes.`);
+console.log(`Verified website text, ${papers.length} SciX-matched records, ${coauthors.size} co-authors at ${mappedInstitutes.size} institutes, bibliography, photographs and ${Object.keys(hashes).length} asset hashes.`);

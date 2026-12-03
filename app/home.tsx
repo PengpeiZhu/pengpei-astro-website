@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { assetPath } from "../lib/site-path";
 import { locales, localeByLanguage, formatDate, type Locale } from "../lib/locales";
 import { translator } from "../lib/site-labels";
@@ -11,6 +12,8 @@ import type { SiteSection, SiteText } from "../lib/site-text";
 import { Astrophotos } from "./astrophotos";
 import { InteractiveProjects } from "./interactive-projects";
 import { useReadingProgress } from "../lib/use-reading-progress";
+const CoauthorMap = dynamic(() => import("./coauthor-map"));
+
 const nav = [
   ["about", "About"],
   ["research", "Research"],
@@ -74,6 +77,20 @@ export default function Home({ locale, copy: siteText, showJobBadge }: { locale:
  const dialog=useRef<HTMLDialogElement>(null);
  const active=useReadingProgress(sectionIds);
  const matches=publications.filter(p=>(filter==="all"||(filter==="selected"&&p.selected)||(filter==="first"&&p.firstAuthor))&&(year==="all"||p.year===year)&&`${p.title} ${t(p.title)} ${p.authors} ${p.journal} ${p.year} ${p.doi} ${p.arxiv} Pengpei Zhu`.toLowerCase().includes(query.toLowerCase().trim())).sort((a,b)=>filter==="selected"?0:a.scixOrder-b.scixOrder);
+ useEffect(() => {
+   function openLinkedMap() {
+     if (window.location.hash === "#coauthor-map") setFilter("map");
+   }
+   openLinkedMap();
+   window.addEventListener("hashchange", openLinkedMap);
+   return () => window.removeEventListener("hashchange", openLinkedMap);
+ }, []);
+ function selectPublicationView(id: string) {
+   setFilter(id);
+   if (id === "map" || window.location.hash === "#coauthor-map") {
+     window.history.replaceState(window.history.state, "", id === "map" ? "#coauthor-map" : "#publications");
+   }
+ }
  useEffect(()=>{if(!notice)return;const timer=setTimeout(()=>setNotice(""),4000);return()=>clearTimeout(timer)},[notice]);
  async function copy(text:string,success:string){try{await navigator.clipboard.writeText(text);setNotice(success)}catch{setNotice(t("Copy is unavailable here. Select the text, or download the bibliography."))}}
  function expandFigure(figure: ResearchFigure) {
@@ -252,12 +269,37 @@ export default function Home({ locale, copy: siteText, showJobBadge }: { locale:
          <Arrow up/>
        </a>
      </div>
-   <p className="scix-note">{publications.length} {t("publications and preprints, matched to SciX")} · {t("Updated")} {formatDate(locale, publicationSource.verifiedOn, publicationSource.displayDate, { dateStyle: "long" })}.</p><div className="publication-controls"><div className="filter-buttons" role="group" aria-label={t("Filter publications")}>{[["selected",t("Selected")],["all",`${t("All publications")} · ${publications.length}`],["first",t("First author")]].map(([id,label])=><button key={id} aria-pressed={filter===id} onClick={()=>setFilter(id)}>{label}</button>)}</div><div className="search-controls"><label className="search-label"><span className="sr-only">{t("Search publications")}</span><span aria-hidden="true">⌕</span><input type="search" value={query} placeholder={t("Search papers…")} onChange={e=>{setQuery(e.target.value);if(e.target.value)setFilter("all")}}/></label><label><span className="sr-only">{t("Filter by year")}</span><select value={year} onChange={e=>setYear(e.target.value)}><option value="all">{t("All years")}</option>{Array.from(new Set(publications.map(p => p.year))).sort((a,b) => Number(b)-Number(a)).map(y=><option key={y}>{y}</option>)}</select></label></div></div><p className="result-count" aria-live="polite">{matches.length} {t(matches.length===1?"publication":"publications")} {t(filter==="selected"?"selected":"shown")}<span>{t("SciX bibliography")} · {formatDate(locale, publicationSource.verifiedOn, publicationSource.displayDate, { dateStyle: "long" })}</span></p>
+     <p className="scix-note">{publications.length} {t("publications and preprints, matched to SciX")} · {t("Updated")} {formatDate(locale, publicationSource.verifiedOn, publicationSource.displayDate, { dateStyle: "long" })}.</p>
+     <div className="publication-controls">
+       <div className="filter-buttons" role="group" aria-label={t("Filter publications")}>
+         {[["selected", t("Selected")], ["all", `${t("All publications")} · ${publications.length}`], ["first", t("First author")], ["map", t("Co-author map")]].map(([id, label]) =>
+           <button key={id} id={id === "map" ? "coauthor-map" : undefined} type="button" aria-pressed={filter === id} onClick={() => selectPublicationView(id)}>{label}</button>
+         )}
+       </div>
+       {filter !== "map" && <div className="search-controls">
+         <label className="search-label">
+           <span className="sr-only">{t("Search publications")}</span><span aria-hidden="true">⌕</span>
+           <input type="search" value={query} placeholder={t("Search papers…")} onChange={e => { setQuery(e.target.value); if (e.target.value) setFilter("all"); }} />
+         </label>
+         <label>
+           <span className="sr-only">{t("Filter by year")}</span>
+           <select value={year} onChange={e => setYear(e.target.value)}>
+             <option value="all">{t("All years")}</option>
+             {Array.from(new Set(publications.map(p => p.year))).sort((a, b) => Number(b) - Number(a)).map(y => <option key={y}>{y}</option>)}
+           </select>
+         </label>
+       </div>}
+     </div>
+     {filter === "map" ? <CoauthorMap locale={locale} year={year} onYear={setYear} /> : <>
+       <p className="result-count" aria-live="polite">{matches.length} {t(matches.length === 1 ? "publication" : "publications")} {t(filter === "selected" ? "selected" : "shown")}<span>{t("SciX bibliography")} · {formatDate(locale, publicationSource.verifiedOn, publicationSource.displayDate, { dateStyle: "long" })}</span></p>
  <div className="publication-list">{matches.map(p => {
    const journalUrl = p.doi ? `https://doi.org/${p.doi}` : undefined;
    const recordUrl = p.scix || (p.arxiv ? arxivUrl(p.arxiv) : undefined);
    return <article className="publication" key={p.id}><div className="publication-year">{p.year}<span>{p.firstAuthor?t("First author"):p.preprint?t("Preprint"):t("Coauthor")}</span></div><div className="publication-content"><h3><External href={journalUrl || recordUrl || sciXUrl}>{t(p.title)} <Arrow up/></External></h3>{locale !== "en" && <p className="original-title" lang="en">{p.title}</p>}<p className="authors">{p.authors.split("Pengpei Zhu").map((part,i)=><span key={i}>{i>0&&<strong>Pengpei Zhu</strong>}{part}</span>)}{!p.includesAuthor&&<span> · {t("with")} <strong>Pengpei Zhu</strong></span>}</p><p className="journal">{p.journal}{p.volume&&` ${p.volume}`}{p.pages&&`, ${p.pages}`}{p.preprint&&` · arXiv:${p.arxiv}`}</p>{"summary" in p&&p.summary&&<p className="publication-summary">{t(p.summary)}</p>}<div className="publication-links">{journalUrl && <External href={journalUrl}>{t("Journal")} <Arrow up/></External>}{recordUrl && <External href={recordUrl}>{p.scix ? "SciX" : "arXiv"} <Arrow up/></External>}<details><summary>BibTeX +</summary><div className="citation-panel"><button className="small-button" onClick={()=>copy(p.bib,t("BibTeX citation copied."))}>{t("Copy BibTeX")}</button><pre tabIndex={0}>{p.bib}</pre></div></details></div></div></article>;
- })}</div>{!matches.length&&<div className="empty-state"><h3>{t("No papers match these filters.")}</h3><p>{t("Try a different title, author, or year.")}</p><button className="button" onClick={()=>{setQuery("");setYear("all");setFilter("all")}}>{t("Clear filters")} <Arrow/></button></div>}<p className="publication-footnote">{siteText["Publication links note"]}</p></div></section>
+ })}</div>{!matches.length&&<div className="empty-state"><h3>{t("No papers match these filters.")}</h3><p>{t("Try a different title, author, or year.")}</p><button className="button" onClick={()=>{setQuery("");setYear("all");setFilter("all")}}>{t("Clear filters")} <Arrow/></button></div>}<p className="publication-footnote">{siteText["Publication links note"]}</p>
+     </>}
+   </div>
+ </section>
  <section id="panels" data-reading-section className="section panels" aria-labelledby="panels-title">
    <div className="wrap">
      <div className="section-header"><p className="eyebrow"><span>04</span>{t("Interactive projects")}</p></div>

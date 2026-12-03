@@ -49,6 +49,14 @@ The owner supplied four slide decks and two posters on 17 November 2026. The PDF
 - Metallicity remains a placeholder.
 - The owner supplied the current MapMyVisitors embed on 17 November 2026. The sandboxed `public/visitor-map.html` loads the script over HTTPS with the supplied widget key, colour and width. [MapMyVisitors](https://mapmyvisitors.com/)
 
+## Co-author map
+
+The institute and author associations in `lib/coauthors.json` come from the numbered affiliations on the individual paper bylines. The record for each paper links to its journal article or versioned arXiv abstract. A shared city can contain several separately named institutes. The UWA node in Perth represents the multi-site centre ASTRO 3D on the relevant byline.
+
+The self-hosted basemap in `public/maps/world.svg` uses the public-domain Natural Earth 1:110m land and international land boundary datasets in an equirectangular projection. [Natural Earth land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) · [Administrative boundaries](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-boundary-lines/) · [Terms of use](https://www.naturalearthdata.com/about/terms-of-use/)
+
+Markers use city centres rounded to two decimal degrees. Coordinates are primarily from GeoNames, licensed under CC BY 4.0, with Princeton and Sunspot from the University of North Texas gazetteer and the USGS Geographic Names Information System, respectively. [GeoNames](https://www.geonames.org/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Princeton](https://digital.library.unt.edu/explore/locations/p01224/) · [Sunspot](https://topoquest.com/place/new-mexico/locale/sunspot/936625)
+
 ## Build references
 
 - https://nextjs.org/docs/app/guides/static-exports
