@@ -8,14 +8,19 @@ import type { Locale } from "../lib/locales";
 import InstituteAtlas, { worldView, type MapCity, type MapView } from "./institute-atlas";
 import "./coauthor-map.css";
 
-type City = { name: string; country: string; lat: number; lon: number };
+type NamedPlace = { name: string; translations: Record<Exclude<Locale, "en">, string> };
+type City = NamedPlace & { country: string; lat: number; lon: number };
 type Byline = { source: string; authors: Record<string, string[]> };
 const cities: Record<string, City> = records.cities;
 const bylines: Record<string, Byline> = records.papers;
 const years = Array.from(new Set(publications.map(p => p.year))).sort().reverse();
 
 type Paper = { id: string; title: string; year: string; identifier: string; source: string; authors: string[] };
-type Institute = { id: string; name: string; city: string; papers: Paper[] };
+type Institute = NamedPlace & { id: string; city: string; papers: Paper[] };
+
+function placeLabel(place: NamedPlace, locale: Locale) {
+  return locale === "en" ? place.name : place.translations[locale];
+}
 
 const nonLettersOrNumbers = new RegExp("[^\\p{L}\\p{N}]+", "gu");
 
@@ -66,7 +71,10 @@ export default function CoauthorMap({ locale, year, onYear }: { locale: Locale; 
     const places = new Map<string, MapCity>();
     for (const institute of directory.values()) {
       const city = cities[institute.city];
-      const locationText = [institute.name, city.name, city.country, regions.of(city.country)].join(" ");
+      const locationText = [
+        institute.name, ...Object.values(institute.translations),
+        city.name, ...Object.values(city.translations), city.country, regions.of(city.country),
+      ].join(" ");
       const sharedPapers = institute.papers.filter(p => {
         if (year !== "all" && p.year !== year) return false;
         if (!terms.length) return true;
@@ -75,7 +83,7 @@ export default function CoauthorMap({ locale, year, onYear }: { locale: Locale; 
       });
       if (!sharedPapers.length) continue;
       institutes.push({ ...institute, papers: sharedPapers });
-      const place = places.get(institute.city) ?? { id: institute.city, ...city, count: 0 };
+      const place = places.get(institute.city) ?? { id: institute.city, name: placeLabel(city, locale), lat: city.lat, lon: city.lon, count: 0 };
       place.count++;
       places.set(institute.city, place);
       for (const p of sharedPapers) {
@@ -83,13 +91,18 @@ export default function CoauthorMap({ locale, year, onYear }: { locale: Locale; 
         for (const author of p.authors) authors.add(author);
       }
     }
-    institutes.sort((a, b) => b.papers.length - a.papers.length || a.name.localeCompare(b.name, locale));
+    institutes.sort((a, b) => b.papers.length - a.papers.length || placeLabel(a, locale).localeCompare(placeLabel(b, locale), locale));
     return { institutes, cities: Array.from(places.values()), paperCount: papers.size, authorCount: authors.size };
   }, [year, query, regions, locale, t]);
 
   const selected = matches.institutes.find(i => i.id === selectedId);
   const listed = cityIds.length ? matches.institutes.filter(i => cityIds.includes(i.city)) : matches.institutes;
-  const placeName = (id: string) => cities[id].name + ", " + regions.of(cities[id].country);
+  const cityLabel = (id: string) => placeLabel(cities[id], locale);
+  const areaTitle = cityIds.length === 1 ? cityLabel(cityIds[0]) : t("Institutes");
+  const placeName = (id: string) => {
+    const region = regions.of(cities[id].country);
+    return locale === "en" ? cityLabel(id) + ", " + region : region + " · " + cityLabel(id);
+  };
   const count = (n: number, singular: string, plural: string) => n + " " + t(n === 1 ? singular : plural);
 
   function resetArea() {
@@ -137,13 +150,13 @@ export default function CoauthorMap({ locale, year, onYear }: { locale: Locale; 
       <span>{count(matches.paperCount, "publication", "publications")}</span>
     </p>
     <div className="coauthor-grid">
-      <InstituteAtlas cities={matches.cities} selectedCities={selected ? [selected.city] : cityIds}
+      <InstituteAtlas locale={locale} cities={matches.cities} selectedCities={selected ? [selected.city] : cityIds}
         view={view} onView={setView} onSelect={selectCities} onReset={resetArea} t={t} />
       <div className="institute-panel">
         {(selected || cityIds.length > 0) && <button className="institute-back" type="button" onClick={() => { resetArea(); focusDetails(); }}>
           <span aria-hidden="true">←</span> {t("All institutes")}
         </button>}
-        <h3 ref={panelTitle} tabIndex={-1}>{selected?.name ?? (cityIds.length === 1 ? cities[cityIds[0]].name : t("Institutes"))}</h3>
+        <h3 ref={panelTitle} tabIndex={-1}>{selected ? placeLabel(selected, locale) : areaTitle}</h3>
         {selected ? <>
           <p className="institute-place">{placeName(selected.city)} · {count(selected.papers.length, "publication", "publications")}</p>
           <ul className="institute-paper-list" key={selected.id}>
@@ -154,11 +167,11 @@ export default function CoauthorMap({ locale, year, onYear }: { locale: Locale; 
             </li>)}
           </ul>
         </> : <>
-          {cityIds.length > 1 && <p className="institute-place">{cityIds.map(id => cities[id].name).join(" · ")}</p>}
+          {cityIds.length > 1 && <p className="institute-place">{cityIds.map(cityLabel).join(" · ")}</p>}
           {listed.length > 0 ? <ul className="institute-directory" key={cityIds.join("/")}>
             {listed.map(i => <li key={i.id}>
               <button type="button" onClick={() => selectInstitute(i)}>
-                <span>{i.name}<small>{placeName(i.city)} · {count(i.papers.length, "publication", "publications")}</small></span>
+                <span>{placeLabel(i, locale)}<small>{placeName(i.city)} · {count(i.papers.length, "publication", "publications")}</small></span>
                 <span aria-hidden="true">→</span>
               </button>
             </li>)}

@@ -76,6 +76,8 @@ After editing publication data, run `npm run bibliography` to regenerate the dow
 
 For each new paper, use the affiliation numbers on the journal or arXiv byline to assign every co-author to all of their listed institutes in `lib/coauthors.json`. Reuse the same author spelling across papers. Each paper carries its own source link, so a change of institution stays tied to the correct publication. The map places institutes at city coordinates and groups nearby markers according to the zoom level.
 
+Each institute and city keeps its original `name` and both Chinese labels under `translations` (`zh-Hans` and `zh-Hant`). Use the institution’s own Chinese name when available. Map search accepts all three spellings on each language page.
+
 The downloadable CV is the owner's **three-page PDF supplied on 16 November 2026**, with 19 papers. The supplied document is preserved unchanged, served at the stable `Pengpei-Zhu-CV.pdf` download path.
 
 ## GitHub Pages

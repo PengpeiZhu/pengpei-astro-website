@@ -21,6 +21,12 @@ assert.equal(read("public/publications.bib"), expectedBib, "Run npm run bibliogr
 
 const atlas = JSON.parse(read("lib/coauthors.json"));
 assert.deepEqual(new Set(Object.keys(atlas.papers)), new Set(papers.map(p => p.id)), "Co-author map must cover the bibliography.");
+for (const [id, place] of [...Object.entries(atlas.cities), ...Object.entries(atlas.institutes)]) {
+  for (const { lang } of locales.filter(locale => locale.lang !== "en")) {
+    const label = place.translations?.[lang];
+    assert(typeof label === "string" && /\p{Script=Han}/u.test(label), `Missing ${lang} map name for ${id} (${place.name}).`);
+  }
+}
 for (const [id, city] of Object.entries(atlas.cities)) {
   assert(city.name && /^[A-Z]{2}$/.test(city.country), `Invalid city or country: ${id}`);
   assert(Number.isFinite(city.lat) && Math.abs(city.lat) <= 90 && Number.isFinite(city.lon) && Math.abs(city.lon) <= 180, `Invalid map coordinates: ${id}`);

@@ -2,6 +2,11 @@
 
 Record future feature, content, design and maintenance changes here, newest first. Include the date, what changed, validation, and any relevant deployment status.
 
+## 2026-12-03 · Chinese institute and city names
+
+- Added Simplified and Traditional Chinese names for all 80 institutes and 53 cities on the co-author map. The directory, selected institute and marker labels use the page language. Search accepts either Chinese script and the original name.
+- Language links on the open map lead directly to its translated version. The content check requires both Chinese names for every institute and city.
+
 ## 2026-12-03 · Co-author institute map
 
 - Added a [Co-author map](https://pengpeizhu.com/#coauthor-map) alongside the publication filters in all three languages. Visitors can select a marker or search the institute directory to see shared papers and the co-authors affiliated with that institute on each one.

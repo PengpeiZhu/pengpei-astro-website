@@ -73,13 +73,16 @@ function arxivUrl(id: string) {
 export default function Home({ locale, copy: siteText, showJobBadge }: { locale: Locale; copy: SiteText; showJobBadge: boolean }){
  const t = translator(locale);
  const[filter,setFilter]=useState("selected"),[query,setQuery]=useState(""),[year,setYear]=useState("all"),[notice,setNotice]=useState("");
+ const [mapLinked, setMapLinked] = useState(false);
  const [expandedFigure, setExpandedFigure] = useState(researchFigures["neutral-outflows"][0]);
  const dialog=useRef<HTMLDialogElement>(null);
  const active=useReadingProgress(sectionIds);
  const matches=publications.filter(p=>(filter==="all"||(filter==="selected"&&p.selected)||(filter==="first"&&p.firstAuthor))&&(year==="all"||p.year===year)&&`${p.title} ${t(p.title)} ${p.authors} ${p.journal} ${p.year} ${p.doi} ${p.arxiv} Pengpei Zhu`.toLowerCase().includes(query.toLowerCase().trim())).sort((a,b)=>filter==="selected"?0:a.scixOrder-b.scixOrder);
  useEffect(() => {
    function openLinkedMap() {
-     if (window.location.hash === "#coauthor-map") setFilter("map");
+     const linked = window.location.hash === "#coauthor-map";
+     setMapLinked(linked);
+     if (linked) setFilter("map");
    }
    openLinkedMap();
    window.addEventListener("hashchange", openLinkedMap);
@@ -89,6 +92,7 @@ export default function Home({ locale, copy: siteText, showJobBadge }: { locale:
    setFilter(id);
    if (id === "map" || window.location.hash === "#coauthor-map") {
      window.history.replaceState(window.history.state, "", id === "map" ? "#coauthor-map" : "#publications");
+     setMapLinked(id === "map");
    }
  }
  useEffect(()=>{if(!notice)return;const timer=setTimeout(()=>setNotice(""),4000);return()=>clearTimeout(timer)},[notice]);
@@ -111,7 +115,7 @@ export default function Home({ locale, copy: siteText, showJobBadge }: { locale:
        </summary>
        <nav aria-label={t("Language")}>
          {locales.map(({ lang, path, label }) => (
-           <a key={lang} href={assetPath(path)} lang={lang} hrefLang={lang} aria-current={locale === lang ? "page" : undefined}>{label}</a>
+           <a key={lang} href={assetPath(path) + (mapLinked ? "#coauthor-map" : "")} lang={lang} hrefLang={lang} aria-current={locale === lang ? "page" : undefined}>{label}</a>
          ))}
        </nav>
      </details>

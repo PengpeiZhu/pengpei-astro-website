@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { assetPath } from "../lib/site-path";
+import type { Locale } from "../lib/locales";
 
 export type MapCity = { id: string; name: string; lat: number; lon: number; count: number };
 export type MapView = { lat: number; lon: number; zoom: number };
@@ -11,6 +12,7 @@ const longitudeLines = [-180, -150, -120, -90, -60, -30, 0, 30, 60, 90, 120, 150
 const latitudeLines = [-60, -30, 0, 30, 60];
 
 type Props = {
+  locale: Locale;
   cities: MapCity[];
   selectedCities: string[];
   view: MapView;
@@ -20,7 +22,7 @@ type Props = {
   t: (key: string) => string;
 };
 
-export default function InstituteAtlas({ cities, selectedCities, view, onView, onSelect, onReset, t }: Props) {
+export default function InstituteAtlas({ locale, cities, selectedCities, view, onView, onSelect, onReset, t }: Props) {
   const frame = useRef<HTMLDivElement>(null);
   const drag = useRef<{ id: number; x: number; y: number; view: MapView } | null>(null);
   const [size, setSize] = useState({ width: 720, height: 350 });
@@ -101,7 +103,7 @@ export default function InstituteAtlas({ cities, selectedCities, view, onView, o
       </svg>
       <div className="atlas-pins" role="group" aria-label={t("Institutes on the map")}>
         {markers.map(marker => {
-          const names = marker.cities.map(c => c.name).join(", ");
+          const names = marker.cities.map(c => c.name).join(locale === "en" ? ", " : "、");
           const label = names + " · " + marker.count + " " + t(marker.count === 1 ? "institute" : "institutes");
           const selected = marker.cities.some(c => selectedCities.includes(c.id));
           return <button type="button" className="atlas-pin" key={marker.cities.map(c => c.id).join("/")}
