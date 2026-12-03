@@ -2,6 +2,12 @@
 
 Record future feature, content, design and maintenance changes here, newest first. Include the date, what changed, validation, and any relevant deployment status.
 
+## 2026-12-03 · Mass fundamental plane preprint
+
+- Added the [Ito et al. preprint](https://arxiv.org/abs/2612.02587) at the top of All publications, with Pengpei Zhu listed third and the title available in English, Simplified Chinese and Traditional Chinese.
+- Matched the entry to [SciX](https://scixplorer.org/abs/2026arXiv261202587I/abstract), added the arXiv identifier to the saved SciX search, and regenerated the 20-entry bibliography with the full author list.
+- Verified publication membership, the bibliography download, the reviewed asset checksums and the static export in all three languages. A push to main triggers the GitHub Pages deployment.
+
 ## 2026-11-18 · Chinese versions and the Publications heading
 
 - Updated the homepage headline to “Galaxy evolution & cosmic history”.

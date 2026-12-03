@@ -1,5 +1,24 @@
 [
   {
+    "id": "itoUniversalMassFundamentalPlane2026",
+    "title": "A universal mass fundamental plane and elevated stellar velocity dispersion for quiescent galaxies at 1 < z < 5",
+    "authors": "K. Ito, F. Valentino, Pengpei Zhu, et al.",
+    "includesAuthor": true,
+    "year": "2026",
+    "journal": "arXiv e-prints",
+    "volume": "",
+    "pages": "",
+    "date": "2026-12",
+    "doi": "",
+    "arxiv": "2612.02587",
+    "selected": false,
+    "firstAuthor": false,
+    "preprint": true,
+    "bib": "@article{itoUniversalMassFundamentalPlane2026,\n  title = {{A universal mass fundamental plane and elevated stellar velocity dispersion for quiescent galaxies at $1 < z < 5$}},\n  author = {Ito, K. and Valentino, F. and Zhu, Pengpei and Pensabene, A. and Baker, W. M. and Tanaka, M. and Antwi-Danso, J. and Brammer, G. and Ceverino, D. and Faisst, A. L. and Gallazzi, A. and Gillman, S. and Hamadouche, M. L. and Hirschmann, M. and Jespersen, C. K. and Kakimoto, T. and Kubo, M. and Onodera, M. and Shimakawa, R. and Whitaker, K. E.},\n  date = {2026-12-01},\n  journal = {arXiv e-prints},\n  eprint = {2612.02587},\n  eprinttype = {arxiv},\n  eprintclass = {astro-ph.GA}\n}",
+    "scix": "https://scixplorer.org/abs/2026arXiv261202587I/abstract",
+    "scixOrder": 0
+  },
+  {
     "id": "zhuThereBackAgain2026",
     "title": "There and Back Again: Neutral Outflows in z ∼ 3.5 Quiescent Galaxies",
     "authors": "Pengpei Zhu, Kei Ito, Francesco Valentino, et al.",
@@ -17,7 +36,7 @@
     "bib": "@article{zhuThereBackAgain2026,\n  title = {There and Back Again: {{Neutral}} Outflows in z {$\\sim$} 3.5 Quiescent Galaxies},\n  author = {Zhu, Pengpei and Ito, Kei and Valentino, Francesco and Hamadouche, Massissilia and Scarpe, Gianluca and Whitaker, Katherine E. and Kakimoto, Takumi and Baker, William M. and Gallazzi, Anna R. and Gillman, Steven and Gottumukkala, Rashmi and Jespersen, Christian Kragh and Lee, Minju and Man, Allison W. S. and Magdis, Georgios and Onodera, Masato and Shimakawa, Rhythm and Vijayan, Aswin and Wu, Po-Feng},\n  year = {2026},\n  journal = {Astronomy \\& Astrophysics},\n  volume = {712},\n  pages = {A169},\n  doi = {10.1051/0004-6361/202659510}\n}",
     "summary": "JWST spectroscopy reveals neutral gas outflows in distant quiescent galaxies. Their inferred velocities suggest that much of the gas may return to the host, linking gas recycling to the maintenance of quiescence.",
     "scix": "https://scixplorer.org/abs/2026A%26A...712A.169Z/abstract",
-    "scixOrder": 5
+    "scixOrder": 6
   },
   {
     "id": "zhuSQuIGGEObservationalEvidence2025",
@@ -37,7 +56,7 @@
     "bib": "@article{zhuSQuIGGEObservationalEvidence2025,\n  title = {{{SQuIGG$\\vec{L}$E}}: {{Observational Evidence}} of {{Low Ongoing Star Formation Rates}} in {{Gas-rich Post-starburst Galaxies}}},\n  author = {Zhu, Pengpei and Suess, Katherine A. and Kriek, Mariska and Setton, David J. and Bezanson, Rachel and D'Onofrio, Vincenzo R. and Feldmann, Robert and Goulding, Andy D. and Greene, Jenny E. and Narayanan, Desika and Spilker, Justin S.},\n  year = {2025},\n  journal = {The Astrophysical Journal},\n  volume = {981},\n  pages = {60},\n  doi = {10.3847/1538-4357/adaf1c}\n}",
     "summary": "Keck/NIRES spectra confirm low ongoing star formation in gas-rich post-starburst galaxies, showing that quenching can precede the depletion of cold gas.",
     "scix": "https://scixplorer.org/abs/2025ApJ...981...60Z/abstract",
-    "scixOrder": 17
+    "scixOrder": 18
   },
   {
     "id": "baoDifferentFormationScenarios2022",
@@ -57,7 +76,7 @@
     "bib": "@article{baoDifferentFormationScenarios2022,\n  title = {Different {{Formation Scenarios}} for {{Counterrotating Stellar Disks}} in {{Nearby Galaxies}}},\n  author = {Bao, Min and Chen, Yanmei and Zhu, Pengpei and Shi, Yong and Bizyaev, Dmitry and Zhu, Ling and Yang, Meng and Beom, Minje and Brownstein, Joel R. and Lane, Richard R.},\n  year = {2022},\n  journal = {The Astrophysical Journal Letters},\n  volume = {926},\n  number = {2},\n  pages = {L13},\n  doi = {10.3847/2041-8213/ac52ad}\n}",
     "summary": "A study of counterrotating stellar disks with MaNGA, connecting their formation to gas supply and angular-momentum evolution.",
     "scix": "https://scixplorer.org/abs/2022ApJ...926L..13B/abstract",
-    "scixOrder": 18
+    "scixOrder": 19
   },
   {
     "id": "gottumukkalaDAWNJWSTArchive2026",
@@ -76,7 +95,7 @@
     "preprint": true,
     "bib": "@article{gottumukkalaDAWNJWSTArchive2026,\n  title = {{The DAWN JWST Archive: A spectroscopically-informed population study of the physical properties of galaxies at $z>2$}},\n  author = {Gottumukkala, Rashmi and Brammer, Gabriel and Toft, Sune and Xiao, Mengyuan and de Graaff, Anna and Oesch, Pascal A. and Valentino, Francesco and Whitaker, Katherine E. and Baker, William M. and Barrufet, Laia and Bezanson, Rachel and Boogaard, Leindert A. and Cameron, Alex J. and Cooper, Olivia R. and Giovinazzo, Emma and Heintz, Kasper E. and Hirschmann, Michaela and Ito, Kei and Labbe, Ivo and Lee, Minju M. and Lewis, Zach J. and Matthee, Jorryt and McConachie, Ian and Narayanan, Desika and Pollock, Clara L. and Price, Sedona H. and Setton, David J. and Shuntov, Marko and van Dokkum, Pieter and Wang, Bingjie and Witstok, Joris and Zhang, Yunchong and Zhu, Pengpei},\n  date = {2026-10-11},\n  journal = {arXiv e-prints},\n  eprint = {2610.15901},\n  eprinttype = {arxiv}\n}",
     "scix": "https://scixplorer.org/abs/2026arXiv261015901G/abstract",
-    "scixOrder": 2
+    "scixOrder": 3
   },
   {
     "id": "luoSQuIGGLEUbiquitousCool2026",
@@ -95,7 +114,7 @@
     "preprint": true,
     "bib": "@article{luoSQuIGGLEUbiquitousCool2026,\n  title = {{SQuIGG$\\vec{L}$E: Ubiquitous Cool Gas Outflows with Large Mass-Loading Factors in $z\\sim0.7$ Post-starburst Galaxies}},\n  author = {Luo, Yuanze and Spilker, Justin S. and Setton, David J. and Heckman, Timothy and Bezanson, Rachel and D'Onofrio, Vincenzo R. and Geiger, Alex and Goulding, Andy D. and Greene, Jenny E. and Rowlands, Kate and Suess, Katherine A. and Taylor, Elizabeth and Verrico, Margaret E. and Weldon, Andrew and Wild, Vivienne and Zhu, Pengpei},\n  date = {2026-09-25},\n  journal = {arXiv e-prints},\n  eprint = {2609.31308},\n  eprinttype = {arxiv}\n}",
     "scix": "https://scixplorer.org/abs/2026arXiv260931308L/abstract",
-    "scixOrder": 4
+    "scixOrder": 5
   },
   {
     "id": "settonSQuIGGLESpatiallyResolved2026",
@@ -114,7 +133,7 @@
     "preprint": true,
     "bib": "@article{settonSQuIGGLESpatiallyResolved2026,\n  title = {{SQuIGG$\\vec{L}$E: Spatially resolved NIRSpec Pa$\\alpha$ reveals that the most CO-luminous, $z\\sim0.7$ post-starburst galaxies exhibit falling---but still active---star formation behind optically thick dust}},\n  author = {Setton, David J. and Greene, Jenny E. and Bezanson, Rachel and Suess, Katherine A. and Spilker, Justin S. and D'Onofrio, Vincenzo R. and Cenci, Elia and Feldmann, Robert and Geiger, Alex J. and Goulding, Andy D. and Kriek, Mariska and Kumar, Anika and Luo, Yuanze and Narayanan, Desika and Verrico, Margaret E. and Zhu, Pengpei},\n  date = {2026-09-25},\n  journal = {arXiv e-prints},\n  eprint = {2609.31307},\n  eprinttype = {arxiv}\n}",
     "scix": "https://scixplorer.org/abs/2026arXiv260931307S/abstract",
-    "scixOrder": 3
+    "scixOrder": 4
   },
   {
     "id": "scarpeMorphologySizesScatter2026",
@@ -133,7 +152,7 @@
     "preprint": false,
     "bib": "@article{scarpeMorphologySizesScatter2026,\n  title = {Morphology, Sizes, and Scatter in a Large Sample of Distant Quiescent Galaxies},\n  author = {Scarpe, Gianluca and Valentino, Francesco and Ito, Kei and Baker, William M. and Pensabene, Antonio and Zhu, Pengpei},\n  year = {2026},\n  journal = {Astronomy \\& Astrophysics},\n  volume = {711},\n  pages = {A177},\n  doi = {10.1051/0004-6361/202659598}\n}",
     "scix": "https://scixplorer.org/abs/2026A%26A...711A.177S/abstract",
-    "scixOrder": 6
+    "scixOrder": 7
   },
   {
     "id": "itoDeepDiveDeepDive2026",
@@ -152,7 +171,7 @@
     "preprint": false,
     "bib": "@article{itoDeepDiveDeepDive2026,\n  title = {{{DeepDive}}: {{A}} Deep Dive into the Physics of the First Massive Quiescent Galaxies in the Universe},\n  author = {Ito, K. and Valentino, F. and Brammer, G. and Hamadouche, M. L. and Whitaker, K. E. and Kokorev, V. and Zhu, Pengpei and Kakimoto, T. and Wu, P.-F. and Antwi-Danso, J. and Baker, W. M. and Ceverino, D. and Faisst, A. L. and Farcy, M. and Fujimoto, S. and Gallazzi, A. and Gillman, S. and Gottumukkala, R. and Heintz, K. E. and Hirschmann, M. and Jespersen, C. K. and Kubo, M. and Lee, M. and Magdis, G. and Onodera, M. and Shimakawa, R. and Tanaka, M. and Toft, S. and Weaver, J. R.},\n  year = {2026},\n  journal = {Astronomy \\& Astrophysics},\n  volume = {710},\n  pages = {A364},\n  doi = {10.1051/0004-6361/202556137}\n}",
     "scix": "https://scixplorer.org/abs/2026A%26A...710A.364I/abstract",
-    "scixOrder": 7
+    "scixOrder": 8
   },
   {
     "id": "valentinoExtendedCIIEmission2026",
@@ -171,7 +190,7 @@
     "preprint": true,
     "bib": "@article{valentinoExtendedCIIEmission2026,\n  title = {{Extended [CII] gas emission in and around a massive quiescent galaxy at $z=7.3$}},\n  author = {Valentino, F. and Pensabene, A. and Weibel, A. and de Graaff, A. and Setton, D. J. and Oesch, P. and Brammer, G. and Baker, W. M. and Bezanson, R. and Greene, J. E. and Heintz, K. E. and Ito, K. and Lee, M. and Leja, J. and Matthee, J. and Wang, B. and Whitaker, K. E. and Williams, C. C. and Zhu, Pengpei},\n  date = {2026-06-19},\n  journal = {arXiv e-prints},\n  eprint = {2606.21361},\n  eprinttype = {arxiv}\n}",
     "scix": "https://scixplorer.org/abs/2026arXiv260621361V/abstract",
-    "scixOrder": 8
+    "scixOrder": 9
   },
   {
     "id": "valentinoHighIonizationCoronalLines2026",
@@ -190,7 +209,7 @@
     "preprint": true,
     "bib": "@article{valentinoHighIonizationCoronalLines2026,\n  title = {{High-ionization coronal lines trace quasar-like activity in recently quenched galaxies at high redshift}},\n  author = {Valentino, F. and Ito, K. and Farcy, M. and Fontanot, F. and Lagos, C. and De Lucia, G. and Hirschmann, M. and Brammer, G. and Kokorev, V. and Hamadouche, M. and Zhu, Pengpei and Scarpe, G. and Pensabene, A. and Whitaker, K. E. and Baker, W. M. and Araya-Araya, P. and Antwi-Danso, J. and Ceverino, D. and Faisst, A. L. and Fujimoto, S. and Gillman, S. and Ilbert, O. and Jespersen, C. K. and Kakimoto, T. and Kubo, M. and Man, A. W. S. and Magdis, G. and Onodera, M. and Shimakawa, R. and Tanaka, M. and Toft, S. and Xie, L. and Weaver, J. R. and Wu, P.-F.},\n  date = {2026-05-28},\n  journal = {arXiv e-prints},\n  eprint = {2605.30424},\n  eprinttype = {arxiv}\n}",
     "scix": "https://scixplorer.org/abs/2026arXiv260530424V/abstract",
-    "scixOrder": 9
+    "scixOrder": 10
   },
   {
     "id": "kakimotoDeepDiveSimultaneousFormation2026",
@@ -209,7 +228,7 @@
     "preprint": true,
     "bib": "@article{kakimotoDeepDiveSimultaneousFormation2026,\n  title = {{DeepDive: Simultaneous Formation of Massive Quiescent Galaxies in High-Redshift Galaxy Overdensities}},\n  author = {Kakimoto, Takumi and Tanaka, Masayuki and Ito, Kei and Valentino, Francesco and Ando, Makoto and Brammer, Gabriel and Hamadouche, Massissilia L. and Kokorev, Vasily and Antwi-Danso, Jacqueline and Baker, William M. and Ceverino, Daniel and Faisst, Andreas L. and Farcy, Marion and Hirschmann, Michaela and Jespersen, Christian Kragh and Kubo, Mariko and Man, Allison W. S. and Onodera, Masato and Shimakawa, Rhythm and Toft, Sune and Weaver, John R. and Wu, Po-Feng and Zhu, Pengpei},\n  date = {2026-04-22},\n  journal = {arXiv e-prints},\n  eprint = {2604.21007},\n  eprinttype = {arxiv}\n}",
     "scix": "https://scixplorer.org/abs/2026arXiv260421007K/abstract",
-    "scixOrder": 10
+    "scixOrder": 11
   },
   {
     "id": "bakerDoubleTroubleTwo2026",
@@ -228,7 +247,7 @@
     "preprint": false,
     "bib": "@article{bakerDoubleTroubleTwo2026,\n  title = {Double Trouble: {{Two}} Spectroscopically Confirmed Low-Mass Quiescent Galaxies at z {$>$} 5 in Overdensities},\n  author = {Baker, William M. and Ito, Kei and Valentino, Francesco and Zhu, Pengpei and Scarpe, Gianluca and Gottumukkala, Rashmi and Hjorth, Jens and Barrufet, Laia and Langeroodi, Danial},\n  year = {2026},\n  journal = {Astronomy \\& Astrophysics},\n  volume = {706},\n  pages = {A91},\n  doi = {10.1051/0004-6361/202557207}\n}",
     "scix": "https://scixplorer.org/abs/2026A%26A...706A..91B/abstract",
-    "scixOrder": 11
+    "scixOrder": 12
   },
   {
     "id": "hamadoucheDeepDiveTracingEarly2026",
@@ -247,7 +266,7 @@
     "preprint": true,
     "bib": "@article{hamadoucheDeepDiveTracingEarly2026,\n  title = {{DeepDive: Tracing the early quenching pathways of massive quiescent galaxies at $z>3$ from their star-formation histories and chemical abundances}},\n  author = {Hamadouche, Massissilia L. and Whitaker, Katherine E. and Valentino, Francesco and Antwi-Danso, Jacqueline and Ito, Kei and Beverage, Aliza and Zhu, Pengpei and Brammer, Gabriel and Kokorev, Vasily and de Lucia, Gabriella and Baker, William M. and Farcy, Marion and Gallazzi, Anna and Gillman, Steven and Gottumukkala, Rashmi and Hirschmann, Michaela and Jespersen, Christian Kragh and Kakimoto, Takumi and Lee, Minju M. and Onodera, Masato and Shimakawa, Rhythm and Tanaka, Masayuki and Weaver, John R. and Wu, Po-Feng},\n  date = {2026-02-02},\n  journal = {arXiv e-prints},\n  eprint = {2602.02485},\n  eprinttype = {arxiv}\n}",
     "scix": "https://scixplorer.org/abs/2026arXiv260202485H/abstract",
-    "scixOrder": 12
+    "scixOrder": 13
   },
   {
     "id": "settonSQuIGGL-EBuriedStar2025",
@@ -266,7 +285,7 @@
     "preprint": false,
     "bib": "@article{settonSQuIGGL-EBuriedStar2025,\n  title = {{SQuIGG$\\vec{L}$E}: {{Buried Star Formation Cannot Explain}} the {{Rapidly Fading CO}}(2-1) {{Luminosity}} in {{Massive}}, z {$\\sim$} 0.7 {{Post-starburst Galaxies}}},\n  author = {Setton, David J. and Spilker, Justin S. and Bezanson, Rachel and Suess, Katherine A. and Greene, Jenny E. and Goulding, Andy D. and Cenci, Elia and D'Onofrio, Vincenzo R. and Feldmann, Robert and Kriek, Mariska and Kumar, Anika and Luo, Yuanze and Narayanan, Desika and Verrico, Margaret E. and Zhu, Pengpei},\n  year = {2025},\n  journal = {The Astronomical Journal},\n  volume = {170},\n  pages = {351},\n  doi = {10.3847/1538-3881/ae1607}\n}",
     "scix": "https://scixplorer.org/abs/2025AJ....170..351S/abstract",
-    "scixOrder": 13
+    "scixOrder": 14
   },
   {
     "id": "donofrioQuenchingTidalGas2025a",
@@ -285,7 +304,7 @@
     "preprint": false,
     "bib": "@article{donofrioQuenchingTidalGas2025a,\n  title = {Quenching through {{Tidal Gas Removal}}: {{Molecular Gas}} and {{Star Formation}} in {{Tidal Tails}} of z {$\\sim$} 0.7 {{Post-starburst Galaxies}}},\n  author = {D'Onofrio, Vincenzo R. and Spilker, Justin S. and Bezanson, Rachel and Feldmann, Robert and Goulding, Andy D. and Greene, Jenny E. and Kriek, Mariska and Luo, Yuanze and Narayanan, Desika and Setton, David J. and Suess, Katherine A. and Zhang, Yunchong and Zhu, Pengpei},\n  year = {2025},\n  journal = {The Astrophysical Journal},\n  volume = {990},\n  number = {2},\n  pages = {166},\n  doi = {10.3847/1538-4357/adf5bd}\n}",
     "scix": "https://scixplorer.org/abs/2025ApJ...990..166D/abstract",
-    "scixOrder": 14
+    "scixOrder": 15
   },
   {
     "id": "valentinoGasOutflowsTwo2025",
@@ -304,7 +323,7 @@
     "preprint": false,
     "bib": "@article{valentinoGasOutflowsTwo2025,\n  title = {Gas Outflows in Two Recently Quenched Galaxies at z = 4 and 7},\n  author = {Valentino, F. and Heintz, K. E. and Brammer, G. and Ito, K. and Kokorev, V. and Whitaker, K. E. and Gallazzi, A. and de Graaff, A. and Weibel, A. and Frye, B. L. and Kamieneski, P. S. and Jin, S. and Ceverino, D. and Faisst, A. and Farcy, M. and Fujimoto, S. and Gillman, S. and Gottumukkala, R. and Hamadouche, M. and Harrington, K. C. and Hirschmann, M. and Jespersen, C. K. and Kakimoto, T. and Kubo, M. and Lagos, C. d. P. and Lee, M. and Magdis, G. E. and Man, A. W. S. and Onodera, M. and Rizzo, F. and Shimakawa, R. and Setton, D. J. and Tanaka, M. and Toft, S. and Wu, P.-F. and Zhu, Pengpei},\n  year = {2025},\n  journal = {Astronomy \\& Astrophysics},\n  volume = {699},\n  pages = {A358},\n  doi = {10.1051/0004-6361/202553908}\n}",
     "scix": "https://scixplorer.org/abs/2025A%26A...699A.358V/abstract",
-    "scixOrder": 15
+    "scixOrder": 16
   },
   {
     "id": "itoMergingPairMassive2025",
@@ -323,7 +342,7 @@
     "preprint": false,
     "bib": "@article{itoMergingPairMassive2025,\n  title = {A Merging Pair of Massive Quiescent Galaxies at z = 3.44 in the Cosmic Vine},\n  author = {Ito, K. and Valentino, F. and Farcy, M. and De Lucia, G. and Lagos, C. D. P. and Hirschmann, M. and Brammer, G. and de Graaff, A. and Bl\\'anquez-Ses\\'e, D. and Ceverino, D. and Faisst, A. L. and Fontanot, F. and Gillman, S. and Hamadouche, M. L. and Heintz, K. E. and Jin, S. and Jespersen, C. K. and Kubo, M. and Lee, M. and Magdis, G. and Man, A. W. S. and Onodera, M. and Rizzo, F. and Shimakawa, R. and Tanaka, M. and Toft, S. and Whitaker, K. E. and Xie, L. and Zhu, Pengpei},\n  year = {2025},\n  journal = {Astronomy \\& Astrophysics},\n  volume = {697},\n  pages = {A111},\n  doi = {10.1051/0004-6361/202453211}\n}",
     "scix": "https://scixplorer.org/abs/2025A%26A...697A.111I/abstract",
-    "scixOrder": 16
+    "scixOrder": 17
   },
   {
     "id": "donofrioSQuIGGLERadioAGN2026",
@@ -342,7 +361,7 @@
     "preprint": true,
     "bib": "@article{donofrioSQuIGGLERadioAGN2026,\n  title = {SQuIGGLE: Radio AGN Found Predominantly in Young, Gas-rich Post-starburst Galaxies at {$z \\sim 0.7$}},\n  author = {D'Onofrio, Vincenzo R. and Spilker, Justin S. and Smith, Krista L. and Bezanson, Rachel and Feldmann, Robert and Geiger, Alex J. and Goulding, Andy D. and Greene, Jenny E. and Kriek, Mariska and Kumar, Anika and Luo, Yuanze and Narayanan, Desika and Setton, David J. and Suess, Katherine A. and Verrico, Margaret E. and Zhu, Pengpei},\n  year = {2026},\n  month = oct,\n  journal = {arXiv e-prints},\n  eprint = {2610.19146},\n  archivePrefix = {arXiv},\n  primaryClass = {astro-ph.GA},\n  url = {https://arxiv.org/abs/2610.19146}\n}",
     "scix": "https://scixplorer.org/abs/2026arXiv261019146D/abstract",
-    "scixOrder": 0
+    "scixOrder": 1
   },
   {
     "id": "bakerLeviathan2026",
@@ -361,6 +380,6 @@
     "preprint": true,
     "bib": "@article{bakerLeviathan2026,\n  title = {Leviathan: a very massive, extended sub-millimetre galaxy spectroscopically confirmed at {$z = 4.05$}},\n  author = {Baker, William M. and Valentino, Francesco and Hjorth, Jens and Brammer, Gabriel and Dudzevičiūtė, Ugnė and Ito, Kei and Pensabene, Antonio and Zhu, Pengpei},\n  year = {2026},\n  month = oct,\n  journal = {arXiv e-prints},\n  eprint = {2610.27101},\n  archivePrefix = {arXiv},\n  primaryClass = {astro-ph.GA},\n  url = {https://arxiv.org/abs/2610.27101}\n}",
     "scix": "https://scixplorer.org/abs/2026arXiv261027101B/abstract",
-    "scixOrder": 1
+    "scixOrder": 2
   }
 ]

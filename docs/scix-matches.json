@@ -1,7 +1,13 @@
 {
-  "verifiedOn": "2026-11-12",
-  "query": "(orcid:0000-0002-6768-8335 OR =author:\"Zhu, Pengpei\" OR identifier:\"arXiv:2606.21361\" OR identifier:\"arXiv:2605.30424\")",
+  "verifiedOn": "2026-12-03",
+  "query": "(orcid:0000-0002-6768-8335 OR =author:\"Zhu, Pengpei\" OR identifier:\"arXiv:2606.21361\" OR identifier:\"arXiv:2605.30424\" OR identifier:\"arXiv:2612.02587\")",
   "records": [
+    {
+      "id": "itoUniversalMassFundamentalPlane2026",
+      "scix": "https://scixplorer.org/abs/2026arXiv261202587I/abstract",
+      "title": "A universal mass fundamental plane and elevated stellar velocity dispersion for quiescent galaxies at 1 < z < 5",
+      "date": "2026-12"
+    },
     {
       "id": "donofrioSQuIGGLERadioAGN2026",
       "scix": "https://scixplorer.org/abs/2026arXiv261019146D/abstract",
