@@ -953,7 +953,7 @@ h3 { font-size: 31px; }
   .hero-palette-credit, .hero-palette-credit strong { color: black; }
 }
 
-/* Keep the surname seal and both names visible on very narrow screens. */
+/* Keep the full-name seal and both names visible on very narrow screens. */
 @media (max-width: 380px) {
   .wordmark { font-size: 16px; gap: 6px; }
   .wordmark-cn { font-size: 17px; margin-left: 0; }

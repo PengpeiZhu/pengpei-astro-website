@@ -29,7 +29,12 @@ export function siteMetadata(locale: Locale): Metadata {
       title: siteName, siteName, description: descriptions[locale], url: canonical,
       images: [siteUrl("/portrait-pengpei-zhu.jpg")], type: "website",
     },
-    icons: { icon: { url: assetPath("/favicon.png"), type: "image/png", sizes: "96x96" } },
+    icons: {
+      icon: [
+        { url: assetPath("/favicon.png?v=2"), type: "image/png", sizes: "96x96" },
+        { url: assetPath("/favicon.svg?v=2"), type: "image/svg+xml", sizes: "any" },
+      ],
+    },
   };
 }
 

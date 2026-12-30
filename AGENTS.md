@@ -25,7 +25,7 @@ GitHub Pages builds and deploys automatically on pushes to `main`. Use the manua
 
 ## Content and design to preserve
 
-- Personal mark: 朱 in documented Shuowen small seal script, used for the header and favicon. Preserve its glyph geometry, terracotta seal field and cream lettering; keep it visible on mobile. Provenance is in `ASSET-SOURCES.md`.
+- The header and favicon use the owner’s chosen 朱芃佩 white-letter square seal in small seal script, with 朱 on the right and 芃 above 佩 on the left. Preserve its glyph geometry, terracotta seal field and cream lettering; keep it visible on mobile. Provenance is in `ASSET-SOURCES.md`.
 - Name: Pengpei Zhu, 朱芃佩. Contact: `penzhu@space.dtu.dk`. ORCID: `0000-0002-6768-8335`.
 - The owner edits prose and research captions in `SITE-TEXT.md`, `SITE-TEXT.zh-Hans.md` and `SITE-TEXT.zh-Hant.md`. The build reads the same section labels in all three files. Update translations together when changing the shared content. The interface uses `lib/site-labels.json`. Keep the owner's wording unless a change is requested. Use the owner's records for roles, awards, publications and dates.
 - Top links: A little about me; My research; Fun Interactive projects; Astrophotos.

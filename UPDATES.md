@@ -2,6 +2,11 @@
 
 Record future feature, content, design and maintenance changes here, newest first. Include the date, what changed, validation, and any relevant deployment status.
 
+## 2026-12-30 · Full-name seal
+
+- Applied the owner’s selected 朱芃佩 square seal (design A) to the shared header, SVG favicon and 96 × 96 PNG favicon. Updated the asset URLs for returning visitors and archived the previous 朱 mark in `docs/zhu-surname-seal.svg`.
+- Verified both export paths, all 12 localized pages, 73 asset hashes and TypeScript. Checked the desktop article header and the 375 px phone layout in Chrome, including the seal link back to the Chinese homepage. GitHub Pages publishes on push to main.
+
 ## 2026-12-30 · Philosophy Blog label
 
 - Added a “Philosophy Blog” link above each essay title. It returns readers to the blog list in English, Simplified Chinese or Traditional Chinese. Existing edition labels and dates are unchanged.

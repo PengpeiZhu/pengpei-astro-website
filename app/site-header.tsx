@@ -18,7 +18,7 @@ export function SiteHeader({ locale, destination, home }: { locale: Locale; dest
     <header className="site-header">
       <div className="header-inner">
         <a href={home} className="wordmark" aria-label={t("Pengpei Zhu, home")}>
-          <img className="mark" src={assetPath("/branding/zhu-seal.svg")} alt="" aria-hidden="true" width="42" height="42"/>
+          <img className="mark" src={assetPath("/branding/zhu-seal.svg?v=2")} alt="" aria-hidden="true" width="42" height="42"/>
           <span lang="en">Pengpei Zhu</span><span className="wordmark-cn" lang="zh">朱芃佩</span>
         </a>
         <details className="language-picker" onToggle={event => { if (event.currentTarget.open) rememberSection(); }}>
