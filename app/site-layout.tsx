@@ -37,6 +37,7 @@ export function SiteLayout({ locale, children }: { locale: Locale; children: Rea
   const website = { "@context": "https://schema.org", "@type": "WebSite", name: siteName, url: siteUrl("/") };
   return (
     <html lang={locale}>
+      <head><link rel="stylesheet" href={assetPath("/fonts/garamond.css")} /></head>
       <body style={{ "--hero-image": `url("${assetPath("/photography/hero-milky-way.jpeg")}")` } as CSSProperties}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website).replace(/</g, "\\u003c") }} />
         {children}

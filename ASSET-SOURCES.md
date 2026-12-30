@@ -22,6 +22,7 @@ Prepared from the owner's existing academic website on 12 November 2026. Scienti
 
 ## Branding and design
 
+- Blog typography uses the Latin and Latin Extended variable fonts from [EB Garamond via Fontsource 6.0.1](https://www.npmjs.com/package/@fontsource-variable/eb-garamond/v/6.0.1). The four upright and italic WOFF2 files are unchanged. The stylesheet uses relative URLs. Copyright 2017 The EB Garamond Project Authors, [SIL Open Font License 1.1](public/fonts/OFL.txt).
 - Personal surname mark: `public/branding/zhu-seal.svg` and `public/favicon.svg`, adapted from [朱-seal.svg](https://commons.wikimedia.org/wiki/File:%E6%9C%B1-seal.svg), a documented Shuowen small-seal form. Original vector by Tradittore (26 August 2023), based on character reference S04109. Wikimedia Commons marks the ancient-script outline public domain. The original vector is retained in `docs/zhu-seal-source.svg`. Only colour, margins and a terracotta seal background were added; the glyph geometry is preserved. The form was also checked against [Taiwan Ministry of Education, 朱](https://dict.variants.moe.edu.tw/dictView.jsp?ID=20676).
   The browser and search favicon `public/favicon.png` is a 96 × 96 raster export of the same mark.
 

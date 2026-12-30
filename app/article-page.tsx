@@ -7,6 +7,9 @@ import { articles, articlePath, pageCount } from "../lib/philosophy";
 import { formatDate, locales, localeByLanguage, type Locale } from "../lib/locales";
 import { translator } from "../lib/site-labels";
 import { assetPath, siteUrl } from "../lib/site-path";
+import { ArticleLabel } from "./article-label";
+import { Contents, ReaderPanel } from "./article-navigation";
+import { ReadAloud } from "./read-aloud";
 import { SiteHeader } from "./site-header";
 import "./article.css";
 
@@ -73,7 +76,8 @@ export function ArticlePage({ slug, locale }: { slug: string; locale: Locale }) 
   const t = translator(locale);
   const home = assetPath(localeByLanguage(locale).path);
   const pdf = assetPath(`/philosophy/${slug}.pdf`);
-  const other = article.model && articles.find(entry => entry.model && entry.slug !== slug);
+  const editions = article.series ? articles.filter(item => item.series === article.series) : [];
+  const others = articles.filter(item => item.slug !== slug && !editions.includes(item));
   const source = readFileSync(join(process.cwd(), "content", "philosophy", article.slug, locale + ".md"), "utf8");
   const headings = Array.from(source.matchAll(/^## (.+)$/gm), ([, text]) => text);
   const subheadings = Array.from(source.matchAll(/^### (.+)$/gm), ([, text]) => text);
@@ -85,54 +89,78 @@ export function ArticlePage({ slug, locale }: { slug: string; locale: Locale }) 
     <div className="reader" id="top">
       <a className="skip-link" href="#main">{t("Skip to content")}</a>
       <SiteHeader locale={locale} home={home} destination={articlePath(slug)} />
-      <main id="main" className="article-wrap">
-        <nav className="article-links">
-          <a href={home + "#philosophy"}>← {t("Philosophy blogs")}</a>
-          <a href={pdf} download>{t("Download PDF")} ↓</a>
-        </nav>
-        <article>
-          <header className="article-heading">
-            <p className="presentation-format">
-              {article.model && article.date && article.dateLabel ? <>
-                {article.model} · <time dateTime={article.date}>{formatDate(locale, article.date, article.dateLabel, { year: "numeric", month: "long", day: "numeric" })}</time>
-              </> : t("Essay")}
-            </p>
-            <h1>{t(article.title)}</h1>
-            {article.model && <p className="article-subtitle">{t(article.subtitle)}</p>}
-            {other && <a href={home + articlePath(other.slug)}>{t("Other edition")} · {other.model} →</a>}
-            {!article.model && locale === "en" && <p className="translation-note">Translated from the Chinese original. Quotations are translated from the essay.</p>}
-          </header>
-          {headings.length > 0 && (
-            <details className="article-contents">
-              <summary>{t("Contents")}</summary>
-              <nav aria-label={t("Contents")}>
-                {headings.map((text, i) => <a href={`#section-${i}`} key={text}>{text}</a>)}
-              </nav>
-            </details>
+      <div className="reader-grid">
+        <ReaderPanel side="left" title={t(headings.length ? "Contents" : "Philosophy blogs")}>
+          <a className="reader-home" href={home + "#philosophy"}>← {t("Philosophy blogs")}</a>
+          {editions.length > 1 && (
+            <nav className="reader-editions" aria-label={t("Editions")}>
+              <h2>{t("Editions")}</h2>
+              {editions.map(entry => (
+                <a key={entry.slug} href={home + articlePath(entry.slug)} aria-current={entry.slug === slug ? "page" : undefined}>
+                  <strong>{entry.model}</strong>
+                  {entry.date && entry.dateLabel && <time dateTime={entry.date}>
+                    {formatDate(locale, entry.date, entry.dateLabel, { year: "numeric", month: "short", day: "numeric" })}
+                  </time>}
+                </a>
+              ))}
+            </nav>
           )}
-          <div className="article-prose">
-            <Markdown skipHtml components={{
-              h2: ({ children }) => <h2 id={`section-${headings.indexOf(String(children))}`}>{children}</h2>,
-              h3: ({ children }) => <h3 id={`topic-${subheadings.indexOf(String(children))}`}>{children}</h3>,
-              pre: ({ node, children }) => {
-                const code = node?.children[0];
-                if (code?.type === "element" && code.properties.className?.toString() === "language-mermaid" && code.children[0]?.type === "text") {
-                  return <ClaimDiagram source={code.children[0].value} locale={locale} />;
-                }
-                return <pre>{children}</pre>;
-              },
-              li: ({ node, children }) => {
-                const number = node?.position && lines[node.position.start.line - 1].match(/^(\d+)\. /)?.[1];
-                return <li id={number ? "ref-" + number : undefined}>{children}</li>;
-              },
-            }}>{content}</Markdown>
-          </div>
-        </article>
-        <nav className="article-links">
-          <a href="#top">{t("Back to top")} ↑</a>
-          <a href={pdf} download>{t(article.model ? "Bilingual PDF" : "Chinese PDF")} · {pageCount(article, locale)} ↓</a>
-        </nav>
-      </main>
+          {headings.length > 0 && <Contents title={t("Contents")} headings={headings}/>}
+        </ReaderPanel>
+        <main id="main">
+          <article>
+            <header className="article-heading">
+              <ArticleLabel article={article} locale={locale} />
+              <h1>{t(article.title)}</h1>
+              {article.model && <p className="article-subtitle">{t(article.subtitle)}</p>}
+              {!article.model && locale === "en" && <p className="translation-note">Translated from the Chinese original. Quotations are translated from the essay.</p>}
+            </header>
+            <div className="reader-tools">
+              <ReadAloud locale={locale} />
+              <a className="reader-pdf" href={pdf} download aria-label={t("Download PDF")}>
+                <span className="pdf-full">{t(article.model ? "Bilingual PDF" : "Chinese PDF")} · {pageCount(article, locale)}</span>
+                <span className="pdf-short">PDF</span> ↓
+              </a>
+            </div>
+            <div className="article-prose">
+              <Markdown skipHtml components={{
+                h2: ({ children }) => <h2 id={`section-${headings.indexOf(String(children))}`}>{children}</h2>,
+                h3: ({ children }) => <h3 id={`topic-${subheadings.indexOf(String(children))}`}>{children}</h3>,
+                pre: ({ node, children }) => {
+                  const code = node?.children[0];
+                  if (code?.type === "element" && code.properties.className?.toString() === "language-mermaid" && code.children[0]?.type === "text") {
+                    return <ClaimDiagram source={code.children[0].value} locale={locale} />;
+                  }
+                  return <pre>{children}</pre>;
+                },
+                li: ({ node, children }) => {
+                  const number = node?.position && lines[node.position.start.line - 1].match(/^(\d+)\. /)?.[1];
+                  return <li id={number ? "ref-" + number : undefined}>{children}</li>;
+                },
+              }}>{content}</Markdown>
+            </div>
+          </article>
+        </main>
+        <ReaderPanel side="right" title={t("Other articles")}>
+          <a href={home} className="reader-home">← {t("Back to homepage")}</a>
+          <nav className="reader-related" aria-label={t("Other articles")}>
+            <h2>{t("Other articles")}</h2>
+            {others.map(entry => (
+              <a key={entry.slug} href={home + articlePath(entry.slug)}>
+                {t(entry.title)}{entry.model && <small>{entry.model}</small>}
+              </a>
+            ))}
+            <a href="https://plato.stanford.edu/entries/possible-worlds/" target="_blank" rel="noreferrer" hrefLang="en">
+              <span lang="en">Possible Worlds ↗</span>
+              <small>Christopher Menzel · {t("English only")}</small>
+            </a>
+          </nav>
+        </ReaderPanel>
+      </div>
+      <a className="back-to-top" href="#top" aria-label={t("Back to top")}>
+        <span className="back-to-top-arrow" aria-hidden="true">↑</span>
+        <span className="back-to-top-label">{t("Back to top")}</span>
+      </a>
     </div>
   );
 }

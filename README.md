@@ -85,6 +85,10 @@ The downloadable CV is the owner's **three-page PDF compiled from Overleaf on 30
 
 ## Philosophy blogs
 
+Use the same `series` in `lib/philosophy.ts` to group editions in the left column. Level-two headings populate the contents list. The right column links to other essays and the localized homepage. On narrow screens both columns open from the sticky menu bar.
+
+Read aloud uses the browser’s speech synthesis with the page language. Playback includes the diagram text and skips reference numbers and the final bibliography. Available voices depend on the device and browser. EB Garamond and its licence are in `public/fonts/`. Chinese characters use the reader’s system serif fonts.
+
 Each essay uses a stable slug and opens in a new tab. Keep the section order aligned in `en.md`, `zh-Hans.md` and `zh-Hant.md` so the language menu can preserve the current section. The article header supplies the title and subtitle. Add translations of listing text in `lib/site-labels.json`. Use the slug for the PDF and preview filenames and record the hashes in `docs/assets-sha256.json`. The December article renders its Na I D diagram from the supplied labels. The external Stanford reading uses the publisher’s links.
 
 ## GitHub Pages

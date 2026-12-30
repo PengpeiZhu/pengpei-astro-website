@@ -2,6 +2,13 @@
 
 Record future feature, content, design and maintenance changes here, newest first. Include the date, what changed, validation, and any relevant deployment status.
 
+## 2026-12-30 · Philosophy reader
+
+- Moved the contents and edition links to the left and other essays and the localized homepage link to the right. Both columns stay visible while scrolling and collapse into sticky menus on smaller screens. The back-to-top link stays available throughout.
+- Set the blog background to `#E7C5B7`, reduced the type size and line spacing, and added locally hosted EB Garamond with Chinese serif fallbacks. The listings and articles now call both editions dialogue memos, including “Dialogue memo with GPT 6.3 · 2026 Dec. 30th”.
+- Added optional browser narration with passage highlighting, speed, pause, resume, stop and voice fallback. Verified text coverage, control state changes and fallback with simulated speech across nine article pages. The test browser ended utterances before speech started, so audible playback remains unverified and depends on available voices.
+- Checked the desktop and mobile views in Chrome, including the contents menu, section jumps and back-to-top link. Verified TypeScript, 73 asset checksums and the domain and project exports. Deployment runs through GitHub Pages on push to main.
+
 ## 2026-12-30 · Philosophy articles, presentation layout and CV
 
 - Recompiled the owner’s three-page Overleaf CV (21 papers) and replaced the PDF at the existing URL. The separate website bibliography still contains its 20 verified records.

@@ -532,7 +532,17 @@ h3 { font-size: 31px; }
 .panels .eyebrow > span:first-child, .photography .eyebrow > span:first-child { color: #FFED6B; }
 .panels .section-title > .reading-track, .photography .section-title > .reading-track, .contact .section-title > .reading-track { color: #FFED6B; background: #FFFFD040; }
 .panels .intro-grid { margin-bottom: 58px; }
-.philosophy { background: var(--paper); padding-block: clamp(42px, 5.6vw, 72px); }
+.philosophy, .reader {
+  --paper: #E7C5B7;
+  --muted: #454C53;
+  --rust: #762A14;
+  --serif: "EB Garamond", Garamond, "Songti SC", "Noto Serif CJK SC", SimSun, Georgia, serif;
+  background: var(--paper);
+}
+:is(.philosophy, .reader):lang(zh-Hant) {
+  --serif: "EB Garamond", Garamond, "Songti TC", "Noto Serif CJK TC", PMingLiU, Georgia, serif;
+}
+.philosophy { padding-block: clamp(42px, 5.6vw, 72px); }
 .cv-section { background: #FFE5B2; }
 .contact { background: #884C49; color: #FFFFD0; --line: #FFFFD060; --muted: #F8EADE; padding-block: clamp(42px, 5.6vw, 72px) 32px; }
 .contact .wrap { max-width: 1200px; }
@@ -835,7 +845,12 @@ h3 { font-size: 31px; }
 .presentation-material:hover img { border-color: currentColor; }
 .philosophy-intro { margin-top: 24px; color: var(--muted); font-size: 19px; }
 .philosophy .presentation-row { grid-template-columns: minmax(0, 1fr) 27%; }
-.philosophy .presentation-format > span { font-weight: 600; }
+.philosophy .presentation-format time { white-space: nowrap; }
+.philosophy .presentation-event { font: 400 20px/1.25 var(--serif); }
+.philosophy .presentation-event:lang(zh) { font-size: 17px; line-height: 1.5; }
+.philosophy .presentation-row h3 { line-height: 1.12; }
+.philosophy .presentation-row h3:lang(zh) { line-height: 1.32; }
+.philosophy .presentation-row h3 a { text-decoration-skip-ink: auto; }
 .reading-cover {
   width: 100%;
   aspect-ratio: 1 / 1.414;

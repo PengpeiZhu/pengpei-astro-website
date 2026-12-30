@@ -1,6 +1,7 @@
-import { formatDate, localeByLanguage, type Locale } from "../lib/locales";
+import { localeByLanguage, type Locale } from "../lib/locales";
 import { articles, articlePath, pageCount } from "../lib/philosophy";
 import { translator } from "../lib/site-labels";
+import { ArticleLabel } from "./article-label";
 import { assetPath } from "../lib/site-path";
 
 export function PhilosophyList({ locale }: { locale: Locale }) {
@@ -15,11 +16,7 @@ export function PhilosophyList({ locale }: { locale: Locale }) {
         return (
           <li className="presentation-row" key={article.slug}>
             <div>
-              <p className="presentation-format">
-                {article.model && article.date && article.dateLabel ? <>
-                  <span>{article.model}</span> · <time dateTime={article.date}>{formatDate(locale, article.date, article.dateLabel, { year: "numeric", month: "long", day: "numeric" })}</time>
-                </> : t("Essay")}
-              </p>
+              <ArticleLabel article={article} locale={locale} />
               <h3>
                 <a href={assetPath(localeByLanguage(locale).path + articlePath(article.slug))} target="_blank" rel="noreferrer">
                   {title}{article.model && <span className="sr-only"> · {article.model}</span>} <span aria-hidden="true">↗</span>{newTab}

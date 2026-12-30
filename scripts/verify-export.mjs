@@ -30,6 +30,15 @@ const papers = JSON.parse(readFileSync("lib/publications.json", "utf8"));
 const photos = JSON.parse(readFileSync("lib/photography.json", "utf8"));
 assert(pages[0].includes(`All publications · ${papers.length}`), "Export has stale publication count.");
 const urls = [...pages, ...articlePages].flatMap(html => [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(match => match[1]));
+// Font URLs resolve relative to the stylesheet on both custom and project domains.
+const stylesheet = `${basePath}/fonts/garamond.css`;
+assert(urls.includes(stylesheet), "Missing article stylesheet.");
+const css = readFileSync(resolve(root, "fonts/garamond.css"), "utf8");
+for (const [, file] of css.matchAll(/url\(["']?([^"')]+\.woff2)["']?\)/g)) {
+  const url = new URL(file, "https://example.org" + stylesheet);
+  assert(url.origin === "https://example.org", "Article fonts must be self-hosted.");
+  urls.push(url.pathname);
+}
 urls.push(`${basePath}/photography/hero-milky-way.jpeg`, `${basePath}/interactive/uvj-sed-lab.html`, `${basePath}/interactive/sandage-sfh.html`);
 urls.push(`${basePath}/maps/world.svg`);
 urls.push(...photos.map(photo => `${basePath}${photo.src}`));
