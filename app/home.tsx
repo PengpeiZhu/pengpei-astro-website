@@ -2,7 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { assetPath } from "../lib/site-path";
-import { locales, localeByLanguage, formatDate, type Locale } from "../lib/locales";
+import { SiteHeader } from "./site-header";
+import { PhilosophyList } from "./philosophy-list";
+import { formatDate, type Locale } from "../lib/locales";
 import { translator } from "../lib/site-labels";
 import publications from "../lib/publications.json";
 import publicationSource from "../lib/publication-source.json";
@@ -103,24 +105,7 @@ export default function Home({ locale, copy: siteText, showJobBadge }: { locale:
  }
  return <>
  <a className="skip-link" href="#main">{t("Skip to content")}</a>
- <header className="site-header">
-   <div className="header-inner">
-     <a href="#top" className="wordmark" aria-label={t("Pengpei Zhu, home")}>
-       <img className="mark" src={assetPath("/branding/zhu-seal.svg")} alt="" aria-hidden="true" width="42" height="42"/>
-       <span lang="en">Pengpei Zhu</span><span className="wordmark-cn" lang="zh">朱芃佩</span>
-     </a>
-     <details className="language-picker">
-       <summary aria-label={`${t("Language")} · ${localeByLanguage(locale).label}`}>
-         {localeByLanguage(locale).label} <span aria-hidden="true">▾</span>
-       </summary>
-       <nav aria-label={t("Language")}>
-         {locales.map(({ lang, path, label }) => (
-           <a key={lang} href={assetPath(path) + (mapLinked ? "#coauthor-map" : "")} lang={lang} hrefLang={lang} aria-current={locale === lang ? "page" : undefined}>{label}</a>
-         ))}
-       </nav>
-     </details>
-   </div>
- </header>
+ <SiteHeader locale={locale} home="#top" destination={mapLinked ? "#coauthor-map" : ""} />
  <main id="main">
   <section id="top" className="hero" aria-labelledby="hero-title" tabIndex={-1}>
     <div className="hero-main wrap">
@@ -365,12 +350,13 @@ export default function Home({ locale, copy: siteText, showJobBadge }: { locale:
    </div>
  </section>
  <section id="philosophy" data-reading-section className="section philosophy" aria-labelledby="philosophy-title">
-   <div className="wrap intro-grid">
+   <div className="wrap">
      <SectionTitle section="philosophy">{t("Philosophy blogs")}</SectionTitle>
-     <div className="intro-copy">{siteText["Philosophy blogs"]}</div>
+     <div className="philosophy-intro">{siteText["Philosophy blogs"]}</div>
+     <PhilosophyList locale={locale} />
    </div>
  </section>
- <section data-reading-section id="cv" className="section cv-section" aria-labelledby="cv-title"><div className="wrap"><div className="section-header"><p className="eyebrow"><span>07</span>{t("Curriculum vitae")}</p><span className="section-note">{t("A path through astronomy")}</span></div><div className="cv-layout"><div className="cv-intro"><SectionTitle section="cv">{locale === "en" ? <>Curriculum<br/>vitae</> : t("Curriculum vitae")}</SectionTitle><a className="button" href={assetPath(`/${cvFilename}`)} download={cvFilename}>{t("Download full CV ↓")}</a><p className="download-note">{t("PDF · 3 pages · Updated 16 November 2026")}</p></div><div className="cv-details"><h3 className="eyebrow">{t("Education")}</h3><ol className="timeline"><li><span>{t("2024 — present")}</span><div><h4>{t("PhD in Astrophysics")}</h4><p>{t("Cosmic Dawn Center · DTU Space")}</p><small>{t("Supervisor: Francesco Valentino")}</small></div></li><li><span>2022 — 2024</span><div><h4>{t("MSc in Astronomy")}</h4><p>{t("Leiden University, the Netherlands")}</p><small>{t("Astronomy Research programme")}</small></div></li><li><span>2017 — 2022</span><div><h4>{t("BS in Physics & BA in Philosophy")}</h4><p>{t("University of California, Santa Cruz")}</p><small>{t("Astrophysics and philosophy of science")}</small></div></li></ol><div className="cv-detail-columns"><div><h3 className="eyebrow">{t("Recognition")}</h3><p><External href="https://www.universiteitleiden.nl/en/news/2024/11/several-leiden-science-students-excel-and-win-khmw-young-talent-awards">{t("KHMW Young Talent Award")} <Arrow up/></External><small>{t("Astronomy master’s thesis prize · 2024")}</small></p><p>{t("UCSC Dean’s Scholarship")}<small>{t("Undergraduate studies")}</small></p></div><div><h3 className="eyebrow">{t("Community")}</h3><p>{t("DTU Space PhD Committee")}<small>{t("Member · 2026–2027")}</small></p><p>{t("DAWN Summit 2025")}<small>{t("Scientific Organizing Committee")}</small></p><p>{t("Public observing at Leiden")}<small>L.A.D. “F. Kaiser” · 2022–2023</small></p></div></div></div></div></div></section>
+ <section data-reading-section id="cv" className="section cv-section" aria-labelledby="cv-title"><div className="wrap"><div className="section-header"><p className="eyebrow"><span>07</span>{t("Curriculum vitae")}</p><span className="section-note">{t("A path through astronomy")}</span></div><div className="cv-layout"><div className="cv-intro"><SectionTitle section="cv">{locale === "en" ? <>Curriculum<br/>vitae</> : t("Curriculum vitae")}</SectionTitle><a className="button" href={assetPath(`/${cvFilename}`)} download={cvFilename}>{t("Download full CV ↓")}</a><p className="download-note">{t("PDF · 3 pages · Updated 30 December 2026")}</p></div><div className="cv-details"><h3 className="eyebrow">{t("Education")}</h3><ol className="timeline"><li><span>{t("2024 — present")}</span><div><h4>{t("PhD in Astrophysics")}</h4><p>{t("Cosmic Dawn Center · DTU Space")}</p><small>{t("Supervisor: Francesco Valentino")}</small></div></li><li><span>2022 — 2024</span><div><h4>{t("MSc in Astronomy")}</h4><p>{t("Leiden University, the Netherlands")}</p><small>{t("Astronomy Research programme")}</small></div></li><li><span>2017 — 2022</span><div><h4>{t("BS in Physics & BA in Philosophy")}</h4><p>{t("University of California, Santa Cruz")}</p><small>{t("Astrophysics and philosophy of science")}</small></div></li></ol><div className="cv-detail-columns"><div><h3 className="eyebrow">{t("Recognition")}</h3><p><External href="https://www.universiteitleiden.nl/en/news/2024/11/several-leiden-science-students-excel-and-win-khmw-young-talent-awards">{t("KHMW Young Talent Award")} <Arrow up/></External><small>{t("Astronomy master’s thesis prize · 2024")}</small></p><p>{t("UCSC Dean’s Scholarship")}<small>{t("Undergraduate studies")}</small></p></div><div><h3 className="eyebrow">{t("Community")}</h3><p>{t("DTU Space PhD Committee")}<small>{t("Member · 2026–2027")}</small></p><p>{t("DAWN Summit 2025")}<small>{t("Scientific Organizing Committee")}</small></p><p>{t("Public observing at Leiden")}<small>L.A.D. “F. Kaiser” · 2022–2023</small></p></div></div></div></div></div></section>
  <section data-reading-section id="contact" className="section contact" aria-labelledby="contact-title">
    <div className="wrap">
      <div className="section-header">

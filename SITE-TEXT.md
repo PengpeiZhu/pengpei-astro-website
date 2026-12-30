@@ -123,7 +123,7 @@ The featured photos change every two weeks.
 
 ## Philosophy blogs
 
-Coming soon...
+Essays and reading on the philosophy of science, knowledge and experience.
 
 ## Office address
 

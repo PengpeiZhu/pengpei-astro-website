@@ -42,7 +42,7 @@ GitHub Pages builds and deploys automatically on pushes to `main`. Use the manua
 
 Verify authorship and publication status against SciX and original journal/arXiv records before changing metadata. Do not label all entries peer reviewed. Preserve the selected/first-author flags unless requested. The All filter follows `scixOrder`; update that order when refreshing the SciX snapshot. Run `npm run bibliography` after changing citations so `public/publications.bib` stays synchronized. Keep the full author lists in BibTeX, even when the page abbreviates them.
 
-The current CV PDF is the owner's three-page `PengpeiZhu_CV.pdf`, supplied on 16 November 2026 with 19 papers. It is served unchanged as `public/Pengpei-Zhu-CV.pdf` so existing download links remain stable. Preserve its bytes, and only replace it when the owner supplies or requests a new version. Website bibliography updates do not authorize editing the PDF or its original source.
+The current CV PDF is the owner's three-page `PengpeiZhu_Europass_CV.pdf`, compiled from Overleaf on 30 December 2026 with 21 papers. It is served unchanged as `public/Pengpei-Zhu-CV.pdf` so existing download links remain stable. Preserve its bytes, and only replace it when the owner supplies or requests a new version. Website bibliography updates do not authorize editing the PDF or its original source.
 
 ## Interactive labs
 

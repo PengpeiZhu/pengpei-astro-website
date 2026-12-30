@@ -5,13 +5,20 @@ Prepared from the owner's existing academic website on 12 November 2026. Scienti
 ## Academic content
 
 - Biography, education and presentations: the owner's CV and cover-letter context used for the original website. Those private source documents and chat transcripts are not packaged.
-- The owner supplied `PengpeiZhu_CV.pdf` on 16 November 2026. The three-page CV is served unchanged at `public/Pengpei-Zhu-CV.pdf`. Its SHA-256 is `7764e4061fc826b657358be8380c556a6230b50053459b39e1507f9e29b07243`.
+- Recompiled the owner’s Overleaf CV and downloaded `PengpeiZhu_Europass_CV.pdf` on 30 December 2026. The three-page CV is served unchanged at `public/Pengpei-Zhu-CV.pdf`. Its SHA-256 is `ce3956b1760c8d10def290eacf4d787809e033b3a64b34fafa1ca154f4d6f3a4`.
 - Institutional profile: https://cosmicdawn.dk/staff/pengpei-zhu/
 - ORCID: https://orcid.org/0000-0002-6768-8335
 - Publications: all 19 results from the existing SciX query, checked on 12 November 2026. Exact query: `lib/publication-source.json`; individual matching records: `docs/scix-matches.json`.
 - Added metadata and full author lists: https://arxiv.org/abs/2610.19146 and https://arxiv.org/abs/2610.27101. Both are preprints in the verified SciX results. Other bibliography metadata retains the existing CV entries.
 - Outflow research additions from the owner on 17 November 2026: `phd1_gas_recycling_schematic.png` and `rs_outflow_vesc_vout.pdf`, served under `public/research/` with their supplied bytes. The velocity plot also has a PNG preview rendered from the full PDF page.
 - SQuIGGLE Figure 3: Zhu et al. (2025), *ApJ*, 981, 60, doi:10.3847/1538-4357/adaf1c. The web figure is the original vector image from [the author's paper](https://arxiv.org/html/2501.16459v1#S3.F3), distributed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). The page links to [the SciX record](https://scixplorer.org/abs/2025ApJ...981...60Z/abstract).
+
+## Philosophy blogs
+
+- The owner supplied both versions of *Astronomy After the Agent*. The September 2026 text (GPT 5.6) was transcribed from its bilingual PDF. The December revision (GPT 6.3) uses the supplied bilingual Markdown and its 21 references. The HTML diagram represents the same dependencies as the original in section 7.4.
+- The Chinese text of *Nietzsche and Emerson on the Past* comes from the owner’s one-page PDF, 尼采和艾默生对于“过去”的看法. The English translation was made for the website. The Traditional Chinese texts use a script conversion of the Simplified Chinese.
+- All three PDFs retain their original bytes. Each adjacent JPEG shows the first page.
+- Christopher Menzel’s [Possible Worlds](https://plato.stanford.edu/entries/possible-worlds/) is external reading. The title and [members’ PDF](https://leibniz.stanford.edu/friends/preview/possible-worlds/) link to the publisher under the [SEP terms of use](https://plato.stanford.edu/info.html). The typographic cover is part of this site’s design.
 
 ## Branding and design
 

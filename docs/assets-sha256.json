@@ -1,7 +1,7 @@
 {
   "publications.bib": "6e62d606ea62eda90f5d34b4670db4c81ccddc86007bd7c4d09b76bc3614747a",
   "portrait-pengpei-zhu.jpg": "73b8017643b12f393575df7819ea91fc8f7a62b752dc1b29260316f7890569f4",
-  "Pengpei-Zhu-CV.pdf": "7764e4061fc826b657358be8380c556a6230b50053459b39e1507f9e29b07243",
+  "Pengpei-Zhu-CV.pdf": "ce3956b1760c8d10def290eacf4d787809e033b3a64b34fafa1ca154f4d6f3a4",
   "favicon.svg": "06ed949235bae5dc60829ee8ce8ac11590b8cb51de344c5dc60e562a8c478618",
   "favicon.png": "3852b4c3400fb82f3f59d53aa5fc36018ad150dd4df39583abe8181544e243e1",
   "branding/dawn-logo.png": "6ff4ab5ff2bdcb8e3042b36c465d85ae442b397b527fd45042b3238017abe8d2",
@@ -59,5 +59,11 @@
   "research/rs-outflow-escape-velocity.pdf": "73c42b44ca7a6d85ce904fc3a2a955a6d4a49d50141812d088d607710b1ae385",
   "research/rs-outflow-escape-velocity.png": "9e1370fdcd7d50c99216aaea34d5b678505a04c87cc09ca2730e08bc1aa7f2db",
   "research/squiggle-star-formation-figure-3.svg": "ae42d6fe31606fecb7210684956313adeeb20e27950cc0b6641709a15f78dd7c",
-  "maps/world.svg": "836bfef701e861b02885e6dce952f5dca607dcdb2a231cf6770802281f9adc12"
+  "maps/world.svg": "836bfef701e861b02885e6dce952f5dca607dcdb2a231cf6770802281f9adc12",
+  "philosophy/astronomy-after-the-agent-2026-09.jpg": "7a464bf606ab6b8811b6f79fb08a1a57f0d0914b01f00c926bb7021cd684e5a9",
+  "philosophy/astronomy-after-the-agent-2026-09.pdf": "565e44ce47b15b69abdc46cb5aaac2bea934e6ae04b4ad4543746e12d1cb93d6",
+  "philosophy/astronomy-after-the-agent-2026-12.jpg": "aba3359de0c8b56767b1da0aec945e1056f3ccd96026ab650a691a668496eccf",
+  "philosophy/astronomy-after-the-agent-2026-12.pdf": "34c83a45b49d6350ca5910117dc5d70f303d7a635fc4483ce8bb5c263347d919",
+  "philosophy/nietzsche-and-emerson.jpg": "f07a8702a8a2de9187724c0249467cccd41498c8cffee9a5bb2d22072e256472",
+  "philosophy/nietzsche-and-emerson.pdf": "147d358f1fbfd86d652e9bdc3cdc3ee3e17b01eca46bc1dd21c749557312c340"
 }

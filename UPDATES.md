@@ -2,6 +2,13 @@
 
 Record future feature, content, design and maintenance changes here, newest first. Include the date, what changed, validation, and any relevant deployment status.
 
+## 2026-12-30 · Philosophy articles, presentation layout and CV
+
+- Recompiled the owner’s three-page Overleaf CV (21 papers) and replaced the PDF at the existing URL. The separate website bibliography still contains its 20 verified records.
+- Changed Talks & Posters and Philosophy blogs to two-column lists with a single column on narrow screens. Added English, Simplified Chinese and Traditional Chinese pages for the September GPT 5.6 and December GPT 6.3 editions of *Astronomy After the Agent* and for *Nietzsche and Emerson on the Past*. Each title opens a new tab. The three original PDFs are available separately.
+- Linked Christopher Menzel’s English *Possible Worlds* and the members’ PDF at Stanford. The SEP limits public redistribution of copies.
+- Verified types, 67 asset checksums and both export paths, including nine article pages and their internal anchors. Inspected both desktop lists, a mobile article and the language menu in Chrome. Publication uses the GitHub Pages workflow on push to main.
+
 ## 2026-12-03 · Chinese institute and city names
 
 - Added Simplified and Traditional Chinese names for all 80 institutes and 53 cities on the co-author map. The directory, selected institute and marker labels use the page language. Search accepts either Chinese script and the original name.

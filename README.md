@@ -1,6 +1,6 @@
 # Pengpei Zhu · Astronomy
 
-Pengpei's personal academic website for Pengpei Zhu (朱芃佩), with research, publications, interactive astronomy labs, talks and posters, astrophotographs, a downloadable CV, and contact information.
+Pengpei's personal academic website for Pengpei Zhu (朱芃佩), with research, publications, interactive astronomy labs, talks and posters, astrophotographs, philosophy essays, a downloadable CV, and contact information.
 
 This website includes **20 publications and preprints**, matched to the existing SciX search. Visit the site at **[pengpeizhu.com](https://pengpeizhu.com/)**. The source is in the public [PengpeiZhu/pengpei-astro-website repository](https://github.com/PengpeiZhu/pengpei-astro-website). Feature and maintenance history is recorded in [UPDATES.md](UPDATES.md).
 
@@ -57,6 +57,9 @@ npm run preview
 | `lib/coauthors.json` | Paper-by-paper affiliations, institute names and city locations for the [co-author map](https://pengpeizhu.com/#coauthor-map) |
 | `lib/publication-source.json` | SciX query and last verification date |
 | `lib/presentations.ts` | Talk and poster titles, events, dates and preview sizes |
+| `lib/philosophy.ts` | Essay titles, dates, model versions and page counts |
+| `content/philosophy/<slug>/` | English, Simplified Chinese and Traditional Chinese Markdown bodies |
+| `public/philosophy/` | Original essay PDFs and first-page previews |
 | `lib/photography.json` | Gallery captions, image dimensions and dates |
 | `public/talks/` | Presentation PDFs and first-page previews, named by presentation ID |
 | `public/` | Photographs, logos, science figure, CV, bibliography and lab HTML files |
@@ -78,7 +81,11 @@ For each new paper, use the affiliation numbers on the journal or arXiv byline t
 
 Each institute and city keeps its original `name` and both Chinese labels under `translations` (`zh-Hans` and `zh-Hant`). Use the institution’s own Chinese name when available. Map search accepts all three spellings on each language page.
 
-The downloadable CV is the owner's **three-page PDF supplied on 16 November 2026**, with 19 papers. The supplied document is preserved unchanged, served at the stable `Pengpei-Zhu-CV.pdf` download path.
+The downloadable CV is the owner's **three-page PDF compiled from Overleaf on 30 December 2026**, with 21 papers. The supplied document is preserved unchanged, served at the stable `Pengpei-Zhu-CV.pdf` download path.
+
+## Philosophy blogs
+
+Each essay uses a stable slug and opens in a new tab. Keep the section order aligned in `en.md`, `zh-Hans.md` and `zh-Hant.md` so the language menu can preserve the current section. The article header supplies the title and subtitle. Add translations of listing text in `lib/site-labels.json`. Use the slug for the PDF and preview filenames and record the hashes in `docs/assets-sha256.json`. The December article renders its Na I D diagram from the supplied labels. The external Stanford reading uses the publisher’s links.
 
 ## GitHub Pages
 

@@ -533,7 +533,6 @@ h3 { font-size: 31px; }
 .panels .section-title > .reading-track, .photography .section-title > .reading-track, .contact .section-title > .reading-track { color: #FFED6B; background: #FFFFD040; }
 .panels .intro-grid { margin-bottom: 58px; }
 .philosophy { background: var(--paper); padding-block: clamp(42px, 5.6vw, 72px); }
-.philosophy .intro-grid { align-items: start; margin-bottom: 0; }
 .cv-section { background: #FFE5B2; }
 .contact { background: #884C49; color: #FFFFD0; --line: #FFFFD060; --muted: #F8EADE; padding-block: clamp(42px, 5.6vw, 72px) 32px; }
 .contact .wrap { max-width: 1200px; }
@@ -797,34 +796,66 @@ h3 { font-size: 31px; }
 .project-coming-soon p { margin-top: 12px; max-width: 570px; font-size: 20px; }
 
 .talks-section { background: var(--paper); }
-.presentation-list { list-style: none; padding: 0; margin: 42px 0 0; }
+.presentation-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(32px, 4vw, 68px);
+  list-style: none;
+  padding: 0;
+  margin: 42px 0 0;
+}
 .presentation-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(190px, .65fr);
+  grid-template-columns: minmax(0, 1fr) 34%;
   align-items: center;
-  gap: clamp(28px, 5vw, 84px);
+  gap: clamp(16px, 1.7vw, 26px);
   padding-block: 30px;
   border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
 }
-.presentation-row:last-child { border-bottom: 1px solid var(--line); }
-.presentation-format { margin-bottom: 10px; color: var(--rust); font-size: 16px; }
-.presentation-row h3 { max-width: 740px; font: 400 clamp(25px, 2.35vw, 36px)/1.22 var(--serif); }
-.presentation-event { margin-top: 14px; font-size: 19px; }
-.presentation-date { margin-top: 2px; color: var(--muted); font-size: 17px; }
+.presentation-row:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
+.presentation-format { margin-bottom: 10px; color: var(--rust); font-size: 16px; line-height: 1.45; }
+.presentation-row h3 { font: 400 clamp(23px, 1.95vw, 31px)/1.22 var(--serif); text-wrap: pretty; }
+.presentation-row h3 a { text-decoration-thickness: 1px; text-underline-offset: .14em; }
+.presentation-row h3 a > span[aria-hidden] { color: var(--rust); font: .72em var(--sans); }
+.presentation-event { margin-top: 14px; font-size: 18px; line-height: 1.45; }
+.presentation-date { margin-top: 6px; color: var(--muted); font-size: 16px; line-height: 1.5; }
 .presentation-material {
   display: grid;
-  gap: 8px;
+  gap: 10px;
+  justify-items: center;
   justify-self: end;
-  width: min(100%, 340px);
-  font-size: 17px;
+  width: min(100%, 260px);
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: center;
 }
-.presentation-material[data-kind="Poster"] { width: min(100%, 175px); }
-.presentation-material img {
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-}
+.presentation-material[data-kind="Poster"], .philosophy .presentation-material { width: min(100%, 140px); }
+.presentation-material img { width: 100%; height: auto; border: 1px solid var(--line); }
 .presentation-material:hover img { border-color: currentColor; }
+.philosophy-intro { margin-top: 24px; color: var(--muted); font-size: 19px; }
+.philosophy .presentation-row { grid-template-columns: minmax(0, 1fr) 27%; }
+.philosophy .presentation-format > span { font-weight: 600; }
+.reading-cover {
+  width: 100%;
+  aspect-ratio: 1 / 1.414;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12% 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font: clamp(16px, 1.6vw, 24px)/1.12 var(--serif);
+  text-align: left;
+}
+.reading-cover::before { content: ""; width: 30%; border-top: 2px solid #EBD2A6; }
+.reading-cover small { font: 12px/1.25 var(--sans); }
+@media (max-width: 899px) {
+  .presentation-list { grid-template-columns: minmax(0, 1fr); }
+  .presentation-row:not(:last-child) { border-bottom: 0; }
+  .presentation-row h3 { font-size: clamp(23px, 3.5vw, 30px); }
+  .reading-cover { font-size: clamp(15px, 3.5vw, 23px); }
+}
 @media (max-width: 900px) {
   .project-browser { grid-template-columns: 1fr; gap: 24px; }
   .project-tab { padding: 14px 16px; }
@@ -832,13 +863,21 @@ h3 { font-size: 31px; }
 @media (max-width: 620px) {
   .project-preview-heading p { font-size: 18px; }
   .presentation-list { margin-top: 28px; }
-  .presentation-row { grid-template-columns: 1fr; gap: 20px; padding-block: 26px; }
-  .presentation-material { justify-self: start; max-width: 260px; }
+  .presentation-row, .philosophy .presentation-row { grid-template-columns: minmax(0, 1fr) 29%; gap: 15px; padding-block: 24px; }
+  .presentation-event, .philosophy-intro { font-size: 17px; }
+  .presentation-format, .presentation-date, .presentation-material { font-size: 15px; }
+  .reading-cover small { font-size: 10px; }
+}
+@media (max-width: 370px) {
+  .presentation-row, .philosophy .presentation-row { grid-template-columns: minmax(0, 1fr); }
+  .presentation-material { justify-self: start; width: 100%; grid-template-columns: 80px 1fr; justify-items: start; text-align: start; }
+  .presentation-material[data-kind="Poster"], .philosophy .presentation-material { width: 100%; }
 }
 @media print {
   .institution-marks img { filter: none; }
   .hero-contact { border-color: var(--line); text-shadow: none; }
-  .lab-preview-frame, .presentation-material img { display: none; }
+  .presentation-list { display: block; }
+  .lab-preview-frame, .reading-cover, .presentation-material img { display: none; }
   .presentation-row { display: block; break-inside: avoid; }
 }
 

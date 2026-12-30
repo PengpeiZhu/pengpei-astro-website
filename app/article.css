@@ -1,0 +1,84 @@
+.reader .site-header { position: sticky; top: 0; }
+.article-wrap { width: min(760px, calc(100% - 48px)); margin-inline: auto; padding: 34px 0 64px; }
+.article-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  font-size: 17px;
+}
+.article-links:last-child { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 56px; }
+.article-heading { margin-block: clamp(44px, 6vw, 80px) 34px; }
+.article-heading h1 { font: 400 clamp(38px, 6vw, 68px)/1.09 var(--serif); text-wrap: balance; letter-spacing: -.035em; }
+.article-subtitle { margin-top: 20px; font: 400 clamp(22px, 3vw, 29px)/1.36 var(--serif); color: var(--muted); }
+.article-heading a, .translation-note { display: inline-block; margin-top: 20px; font: 16px/1.6 var(--sans); color: var(--rust); }
+.article-contents { border-block: 1px solid var(--line); padding-block: 10px; font-size: 17px; margin-bottom: 30px; }
+.article-contents summary { cursor: pointer; padding-block: 8px; }
+.article-contents nav { display: grid; gap: 10px; padding: 10px 0 16px; }
+.article-prose { font: clamp(20px, 2vw, 23px)/1.7 var(--serif); overflow-wrap: anywhere; }
+.article-prose:lang(zh) { line-height: 1.9; font-size: clamp(18px, 2vw, 21px); }
+.article-prose h2 { margin: 2em 0 .7em; font-size: clamp(30px, 4vw, 42px); text-transform: none; line-height: 1.22; letter-spacing: -.02em; }
+.article-prose h3 { margin: 1.7em 0 .6em; font-size: clamp(25px, 3vw, 31px); line-height: 1.32; letter-spacing: -.01em; }
+.article-prose p + p { margin-top: 1.15em; }
+.article-prose ol { padding-left: 1.7em; font: 17px/1.65 var(--sans); }
+.article-prose li { margin-block: 1em; }
+.article-prose li:target { background: var(--cream); }
+.article-prose a { color: var(--rust); text-underline-offset: .14em; }
+.article-prose a[href^="#ref-"] { font: .78em var(--sans); }
+.article-contents + .article-prose > p:first-child,
+.article-contents + .article-prose > p:first-child + p { font: 16px/1.55 var(--sans); color: var(--muted); margin-top: 6px; }
+.claim-graph {
+  --branch: 20px;
+  --arrow: 34px;
+  margin: 34px 0;
+  padding-left: var(--branch);
+  font: 17px/1.4 var(--sans);
+}
+.claim-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.12fr 1fr;
+  gap: var(--arrow);
+  position: relative;
+  padding-block: 14px;
+}
+.claim-labels { color: var(--rust); padding-block: 0; font-size: .9em; }
+.claim, .assumption { padding: 12px; position: relative; }
+.assumption { border: 1px dashed var(--muted); }
+.claim { background: var(--ink); color: var(--paper); align-self: stretch; display: flex; align-items: center; }
+.assumption::before, .assumption::after, .claim::before, .claim::after,
+.claim-row[data-claim="C12"]::before, .claim-row[data-claim="C13"]::before {
+  content: "";
+  position: absolute;
+}
+.assumption::before { right: 100%; top: 50%; width: var(--arrow); border-top: 1px dashed var(--ink); }
+.assumption::after { right: calc(100% + var(--arrow) - 7px); top: calc(50% - 4px); border-block: 4px solid transparent; border-right: 8px solid var(--ink); }
+.claim-row:is([data-claim="C11"],[data-claim="C12"],[data-claim="C13"]) .claim::before { left: 50%; top: -28px; height: 28px; border-left: 1px solid var(--ink); }
+.claim-row:is([data-claim="C11"],[data-claim="C12"],[data-claim="C13"]) .claim::after { left: calc(50% - 4px); top: -8px; border-inline: 4px solid transparent; border-top: 8px solid var(--ink); }
+/* The sample fraction C14 depends on the measured shift C11, independently of C12 and C13. */
+.claim-row[data-claim="C11"]::before, .claim-row[data-claim="C14"]::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--branch));
+  width: var(--branch);
+  height: 50%;
+  border-left: 1px solid var(--ink);
+}
+.claim-row[data-claim="C11"]::before { bottom: 0; border-top: 1px solid var(--ink); }
+.claim-row[data-claim="C12"]::before, .claim-row[data-claim="C13"]::before { left: calc(-1 * var(--branch)); height: 100%; border-left: 1px solid var(--ink); }
+.claim-row[data-claim="C14"]::before { top: 0; border-bottom: 1px solid var(--ink); }
+.claim-row[data-claim="C14"] .claim::after { left: -8px; top: calc(50% - 4px); border-block: 4px solid transparent; border-left: 8px solid var(--ink); }
+@media (max-width: 600px) {
+  .article-wrap { width: calc(100% - 40px); padding-top: 20px; }
+  .article-links { font-size: 15px; gap: 10px; }
+  .claim-graph { --branch: 12px; --arrow: 20px; font-size: 14px; }
+  .claim, .assumption { padding: 7px; }
+}
+@media print {
+  .article-contents, .article-links, .article-heading a { display: none; }
+  .article-wrap { width: 100%; padding: 0; }
+  .article-prose { font-size: 12pt; }
+  .claim-graph { break-inside: avoid; }
+  .claim { color: black; border: 1px solid; }
+}

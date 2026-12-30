@@ -122,7 +122,7 @@
 
 ## Philosophy blogs
 
-即将推出……
+关于科学哲学、知识与经验的随笔和选读。
 
 ## Office address
 
