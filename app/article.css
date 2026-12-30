@@ -57,7 +57,20 @@ html:has(.reader) { scroll-padding-top: 0; background: #E7C5B7; }
 .reader .back-to-top { background: var(--ink); color: var(--paper); font-size: 14px; }
 .reader .back-to-top:hover { background: var(--rust); color: white; }
 .article-heading { margin-bottom: 24px; }
-.article-heading .presentation-format { margin-bottom: 12px; font-size: 15px; }
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-bottom: 12px;
+}
+.article-meta > a {
+  font: 600 15px/1.45 var(--sans);
+  text-underline-offset: 3px;
+  text-decoration-color: var(--rust);
+}
+.article-meta > a:hover { color: var(--rust); }
+.article-heading .presentation-format { margin-bottom: 0; font-size: 15px; }
 .article-heading time { white-space: nowrap; }
 .article-heading h1 {
   font: 500 clamp(38px, 3.7vw, 55px)/1.02 var(--serif);

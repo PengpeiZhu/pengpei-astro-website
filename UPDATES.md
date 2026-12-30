@@ -2,6 +2,11 @@
 
 Record future feature, content, design and maintenance changes here, newest first. Include the date, what changed, validation, and any relevant deployment status.
 
+## 2026-12-30 · Philosophy Blog label
+
+- Added a “Philosophy Blog” link above each essay title. It returns readers to the blog list in English, Simplified Chinese or Traditional Chinese. Existing edition labels and dates are unchanged.
+- Checked all nine essay headers and link destinations in both static exports. Verified the desktop and mobile layouts and followed the link in Chrome. Publishing uses the GitHub Pages workflow on push to main.
+
 ## 2026-12-30 · Philosophy reader
 
 - Moved the contents and edition links to the left and other essays and the localized homepage link to the right. Both columns stay visible while scrolling and collapse into sticky menus on smaller screens. The back-to-top link stays available throughout.

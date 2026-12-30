@@ -110,7 +110,10 @@ export function ArticlePage({ slug, locale }: { slug: string; locale: Locale }) 
         <main id="main">
           <article>
             <header className="article-heading">
-              <ArticleLabel article={article} locale={locale} />
+              <div className="article-meta">
+                <a href={home + "#philosophy"}>{t("Philosophy Blog")}</a>
+                <ArticleLabel article={article} locale={locale} />
+              </div>
               <h1>{t(article.title)}</h1>
               {article.model && <p className="article-subtitle">{t(article.subtitle)}</p>}
               {!article.model && locale === "en" && <p className="translation-note">Translated from the Chinese original. Quotations are translated from the essay.</p>}
